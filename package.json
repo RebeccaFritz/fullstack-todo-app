@@ -1,0 +1,28 @@
+{
+  "name": "todo-app",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "backend"
+  ],
+  "version": "1.0.0",
+  "description": "```\r todo-app/\r ├── package.json          # root - defines workspaces\r ├── packages/\r │   ├── shared/           # shared types, API client, hooks\r │   │   ├── package.json\r │   │   └── src/\r │   ├── web/              # React + Vite app\r │   │   ├── package.json\r │   │   └── src/\r │   └── mobile/           # Expo app\r │       ├── package.json\r │       └── src/\r └── backend/              # Node + Express + PostgreSQL\r     ├── package.json\r     └── src/\r ```",
+  "main": "index.js",
+  "scripts": {
+    "dev:web": "npm run dev --workspace=packages/web",
+    "dev:mobile": "npm run dev --workspace=packages/mobile",
+    "dev:backend": "npm run dev --workspace=backend"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RebeccaFritz/todo-list-app-android.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/RebeccaFritz/todo-list-app-android/issues"
+  },
+  "homepage": "https://github.com/RebeccaFritz/todo-list-app-android#readme"
+}
