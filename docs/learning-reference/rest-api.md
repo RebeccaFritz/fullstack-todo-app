@@ -309,7 +309,44 @@ res.json(result.rows[0]);
 
 ---
 
+## `DELETE` routes — and the `200` vs `204` choice
+
+**What it is:** `DELETE /tasks/:id` removes a row, identified by the same `:id` route parameter pattern as `PATCH`. There's no `req.body` to validate at all — `DELETE` requests don't carry a payload — so the route is actually simpler than `PATCH` once you already know the `:id` + `404` patterns.
+
+**Example:**
+```javascript
+app.delete('/tasks/:id', async (req, res) => {
+    const id = parseInt(req.params.id, 10);
+    if (Number.isNaN(id)) {
+        res.status(400).json({ error: "id must be a valid number" });
+        return;
+    }
+    try {
+        const result = await pool.query(`DELETE FROM tasks WHERE id = $1 RETURNING *`, [id]);
+        if (result.rows.length === 0) {
+            res.status(404).json({ error: "no task with that id exists" });
+            return;
+        }
+        res.json(result.rows[0]);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: "something went wrong" });
+    }
+})
+```
+
+**The `200` vs `204` decision:** there are two common REST conventions for a successful delete:
+- **`200 OK`** with the deleted row in the response body — lets the client see exactly what was removed.
+- **`204 No Content`** — signals success with no body at all, since the resource is gone and there's "nothing to return."
+
+**Why we chose `200` + the deleted row:** mainly to keep the door open for an "Undo delete" feature later (e.g. a toast like "Deleted 'Buy milk' — Undo?") — having the server hand back the full deleted row means the frontend doesn't need to have already cached it beforehand. It also keeps all four routes (`POST`/`GET`/`PATCH`/`DELETE`) consistent in shape: every route that affects a row returns that row. `204` is arguably the more "textbook" REST choice, but doesn't fit our likely future use case as well.
+
+**Learn more:** [MDN — 204 No Content](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/204)
+
+---
+
 ## Changelog
 - *2026-06-21*: Initial entries — Express routing, `express.json()` middleware, reading `req.body`, input validation pattern, `try/catch` in async route handlers, HTTP status code conventions. All based on building out `POST /tasks` end-to-end. (Split out from combined doc.)
 - *2026-06-22*: Added `GET /tasks` (full-array response, no validation needed). Added route parameters (`:id`), `PUT` vs `PATCH` semantics, the three sources of request data (`req.body`/`req.params`/`req.query`), and testing routes with `curl`. Based on building out `GET /tasks` and starting `PATCH /tasks/:id`.
 - *2026-06-22*: Completed `PATCH /tasks/:id` — added building a dynamic `SET` clause for partial updates, validating a non-empty request body, and handling "no matching row" with `404`.
+- *2026-06-22*: Completed `DELETE /tasks/:id` — reused the `:id` validation and `404` patterns from `PATCH`; added the `200` vs `204` convention discussion and our reasoning for choosing `200` + the deleted row (keeps an "Undo delete" feature easy to add later, consistent with other routes).
