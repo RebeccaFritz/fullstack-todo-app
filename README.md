@@ -19,3 +19,30 @@ todo-app/
     ├── package.json
     └── src/
 ```
+
+## Testing with node, CURL, & PostgresSQL
+
+**Terminal one**
+``` bash
+# start the server
+node backend/src/server.js
+```
+
+**Terminal two**
+```bash
+# GET — no body needed
+curl http://localhost:3000/tasks
+
+# POST — create a new task
+curl -X POST http://localhost:3000/tasks \
+  -H "Content-Type: application/json" \
+  -d '{"title": "Buy milk"}'
+
+# PATCH — update that task using its id
+curl -X PATCH http://localhost:3000/tasks/7 \
+  -H "Content-Type: application/json" \
+  -d '{"is_done": true}'
+
+# DELETE — remove the task from the database using its id
+curl -X DELETE http://localhost:3000/tasks/7
+```

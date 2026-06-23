@@ -127,5 +127,189 @@ try {
 
 ---
 
+## `GET` routes — fetching all rows
+
+**What it is:** A `GET` route with no parameters just fetches and returns data — no `req.body` to validate, since there's nothing being sent in.
+
+**Example (our `GET /tasks` route):**
+```javascript
+app.get('/tasks', async (req, res) => {
+    try {
+        const result = await pool.query('SELECT * FROM tasks');
+        res.json(result.rows);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: "something went wrong" });
+    }
+})
+```
+
+**Why it matters / contrast with `POST`:**
+- `result.rows` (the whole array) here, vs. `result.rows[0]` (just the one inserted row) in `POST /tasks` — because `GET /tasks` is returning *every* task, not one.
+- No `$1, $2...` placeholders needed — there's nothing dynamic being inserted, just a flat `SELECT *`.
+- Success still defaults to `200`, so no need to call `.status(...)` explicitly on the happy path.
+- Still wrapped in `try/catch` — the query can still fail even with no input to validate (DB down, network issue, etc).
+
+---
+
+## Route Parameters (`:id`)
+
+**What it is:** A way to capture a value directly from the URL path itself, rather than from the request body. You mark a segment of the route path with a colon, and Express captures whatever the client put there.
+
+**Example:**
+```javascript
+app.patch('/tasks/:id', async (req, res) => {
+    const id = req.params.id;
+    // ...
+})
+```
+A request to `PATCH /tasks/7` matches this route and gives you `req.params.id === "7"`.
+
+**Why it matters:** This is how REST APIs identify *which* specific resource an operation applies to — the URL itself names the resource (`/tasks/7` = "task number 7"), separate from whatever data is being changed (which lives in the body).
+
+**Gotchas:**
+- `req.params.id` is **always a string**, even though our `id` column in Postgres is an integer. You need to convert it (`parseInt(req.params.id, 10)`) before using it in comparisons or queries that expect a number.
+- `parseInt` is forgiving in a way that can surprise you: `parseInt("7abc", 10)` returns `7`, not an error. And `parseInt("abc", 10)` returns `NaN` — a number-shaped value, not a thrown error — so you have to explicitly check for it with `Number.isNaN(id)`, rather than assuming a non-throwing `parseInt` call means the input was valid.
+- The name after the colon (`:id`) is just a label you choose — it becomes the property name on `req.params`. `:taskId` would give you `req.params.taskId` instead.
+
+**Learn more:** [Express docs — route parameters](https://expressjs.com/en/guide/routing.html#route-parameters)
+
+---
+
+## The three sources of request data: `req.body`, `req.params`, `req.query`
+
+**What it is:** Express gives you three different places data can come from on an incoming request, and it matters which one you reach for:
+
+| Source | Comes from | Example |
+|---|---|---|
+| `req.body` | The JSON payload sent in the request body (needs `express.json()` middleware to populate) | `POST /tasks` with `{ "title": "Buy milk" }` → `req.body.title` |
+| `req.params` | Named placeholders in the route's URL *path* (`:id`, etc.) | `PATCH /tasks/7` with route `/tasks/:id` → `req.params.id === "7"` |
+| `req.query` | Key/value pairs after a `?` in the URL (not used yet in our app) | `GET /tasks?priority=urgent` → `req.query.priority === "urgent"` |
+
+**Why it matters:** The REST convention is that the URL (`req.params`) identifies *which resource* you're acting on, while the body (`req.body`) carries *what's changing about it*. Mixing these up (e.g. putting the id in the body instead of the URL) works technically but goes against how REST APIs are normally structured, which makes your API harder for others (or future you) to predict.
+
+**Learn more:** [Express docs — req object](https://expressjs.com/en/4x/api.html#req)
+
+---
+
+## `PUT` vs `PATCH` — full replace vs. partial update
+
+**What it is:** Both methods conventionally mean "update an existing resource," but they differ in *how much* of the resource the client is expected to send:
+
+- **`PUT`** → the client sends the *entire* resource; the server replaces the whole thing.
+- **`PATCH`** → the client sends *only the fields that changed*; the server updates just those.
+
+**Why it matters for our app:** A real interaction like "tap a checkbox to mark a task done" only changes one field (`is_done`). Requiring the client to resend the *entire* task (`title`, `description`, `priority`, etc.) just to flip one boolean would be awkward — so we chose `PATCH` for `/tasks/:id`.
+
+**Why this is harder to implement than `POST`:** With `POST`, the set of fields was always fixed (all 5 columns), so the SQL could be written once with a fixed list of `$1, $2, ...` placeholders. With `PATCH`, you don't know ahead of time *which* fields the client will send — so the `UPDATE ... SET ...` clause has to be built dynamically based on whatever keys are actually present in `req.body`. (This dynamic-SQL-building piece is still in progress — see open-questions.md.)
+
+**Learn more:** [MDN — HTTP request methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods)
+
+---
+
+## Testing routes with `curl`
+
+**What it is:** `curl` is a command-line tool for sending HTTP requests — useful for testing your API routes without needing a frontend built yet.
+
+**Basic shape for testing our routes:**
+```bash
+# GET — no body needed
+curl http://localhost:3000/tasks
+
+# POST — needs a JSON body and a header telling the server it's JSON
+curl -X POST http://localhost:3000/tasks \
+  -H "Content-Type: application/json" \
+  -d '{"title": "Buy milk"}'
+
+# PATCH — same idea as POST, just a different method and URL (includes the id)
+curl -X PATCH http://localhost:3000/tasks/7 \
+  -H "Content-Type: application/json" \
+  -d '{"is_done": true}'
+```
+
+**Gotchas:**
+- `-X` sets the HTTP method. Without it, `curl` defaults to `GET` — easy to forget when testing `POST`/`PATCH`/`DELETE`.
+- The `-H "Content-Type: application/json"` header is what tells Express's `express.json()` middleware to actually parse the body. Forgetting it can leave `req.body` as `undefined` even though you *did* send a `-d` payload — a confusing failure mode if you don't know to check for it.
+- `-d '...'` sends the given string as the request body. On Windows Git Bash/PowerShell, watch for quote-escaping differences from the Unix examples you'll find online — single vs. double quotes can behave differently depending on the shell.
+
+**Learn more:** [curl docs](https://curl.se/docs/manpage.html)
+
+---
+
+## Building a dynamic `SET` clause (partial updates)
+
+**What it is:** When a route supports partial updates (`PATCH`), you can't hardcode a fixed list of columns like we did in `POST` — the client might send any subset of the updatable fields. So the `SET` clause and its matching values array have to be built dynamically based on whatever keys are actually present in `req.body`.
+
+**Example (from `PATCH /tasks/:id`):**
+```javascript
+let setParts = [], values = [];
+let i = 1;
+for (const [key, value] of Object.entries(req.body)) {
+    setParts.push(`${key} = $${i}`);
+    values.push(value);
+    i += 1;
+}
+const finalSet = setParts.join(", ");
+```
+With `req.body = { is_done: true, priority: "high" }`, this produces `finalSet = "is_done = $1, priority = $2"` and `values = [true, "high"]`.
+
+**Why it matters:** `Object.entries(req.body)` gives you `[key, value]` pairs together in one pass — which solves the problem of needing *both* pieces of information (the column name for the SQL fragment, and the actual value for the parameterized array) without two separate loops or two separate methods.
+
+**Gotchas:**
+- Postgres placeholders (`$1`, `$2`...) are **1-indexed**, not 0-indexed. If your counter starts at `0`, you need `$${i + 1}` in the template. If your counter starts at `1`, use `$${i}` directly — but don't mix the two (starting at `1` *and* adding `+ 1` double-shifts the numbering).
+- After the loop, your counter (`i`) is sitting at one-past-the-last-used-placeholder — which is exactly the right number to reuse for the next placeholder you need (e.g. the `id` in a `WHERE` clause), as long as you also push that value onto the *same* `values` array, in the same order.
+- Declare your accumulator variables properly: `let setParts = [], values = [];` works (each gets its own `[]`), but `let setParts, values = [], [];` does **not** — only the last variable in a comma-separated `let` gets the array; the earlier one(s) are left `undefined`, and a stray trailing value can even throw a `SyntaxError`. Each variable needs its own `= value`.
+- Template literals (`` `${key}` ``) require **backticks**, not single or double quotes — `'${key}'` is just the literal text `${key}`, with no interpolation at all.
+
+**Learn more:** [MDN — Object.entries()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries)
+
+---
+
+## Validating that a request body isn't empty
+
+**What it is:** For routes where the entire point is "update some fields," an empty body means there's nothing to do — and building a `SET` clause from zero fields produces invalid SQL (an empty string where column assignments should be).
+
+**Example:**
+```javascript
+if (Object.keys(req.body).length === 0) {
+    res.status(400).json({ error: "request body cannot be empty" });
+    return;
+}
+```
+
+**Why it matters:** This is the same *category* of validation as checking `title` in `POST` — catch a request that can't possibly succeed before spending a database round-trip (or in this case, before even trying to build a malformed query string).
+
+---
+
+## Handling "no matching row" — `404 Not Found`
+
+**What it is:** A query can run successfully (no thrown error) but still affect zero rows — e.g. `PATCH /tasks/9999` when no task with that id exists. That's a different situation from a server error: nothing went *wrong*, the resource the client asked about just doesn't exist.
+
+**Example (from `PATCH /tasks/:id`, inside the `try` block, right after the query):**
+```javascript
+const result = await pool.query(
+    `UPDATE tasks SET ${finalSet} WHERE id = $${i} RETURNING *`,
+    values
+);
+
+if (result.rows.length === 0) {
+    res.status(404).json({ error: "no task with that id exists" });
+    return;
+}
+
+res.json(result.rows[0]);
+```
+
+**Why it matters:** Without this check, `result.rows[0]` would be `undefined`, and `res.json(undefined)` sends back an empty body with a misleading `200 OK` — looking like success even though nothing happened.
+
+**Gotchas:**
+- This check has to come *after* the `await`, since you need `result` to exist — and it has to come *before* the success response, since you're deciding between two different outcomes based on it.
+- `404` fits here because it's about *what the client asked for* (a resource that doesn't exist), not a server-side failure — contrast with `500`, which is for things that broke on the server's end despite a valid-looking request.
+- Error messages should describe the actual problem, not just restate the status code — `"no task with that id exists"` is more useful than `"404 Not Found"`, which tells you nothing you didn't already know from the status code itself.
+
+---
+
 ## Changelog
 - *2026-06-21*: Initial entries — Express routing, `express.json()` middleware, reading `req.body`, input validation pattern, `try/catch` in async route handlers, HTTP status code conventions. All based on building out `POST /tasks` end-to-end. (Split out from combined doc.)
+- *2026-06-22*: Added `GET /tasks` (full-array response, no validation needed). Added route parameters (`:id`), `PUT` vs `PATCH` semantics, the three sources of request data (`req.body`/`req.params`/`req.query`), and testing routes with `curl`. Based on building out `GET /tasks` and starting `PATCH /tasks/:id`.
+- *2026-06-22*: Completed `PATCH /tasks/:id` — added building a dynamic `SET` clause for partial updates, validating a non-empty request body, and handling "no matching row" with `404`.
