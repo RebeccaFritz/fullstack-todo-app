@@ -1,0 +1,25 @@
+# Architecture Decision Records
+
+A log of significant design and implementation decisions made during this project.
+Each record captures the context, the options considered, and the reasoning behind the choice.
+
+New decisions get a new numbered file. **Never edit a past ADR** — if a decision is revisited or reversed,
+write a new ADR that supersedes the old one and link between them.
+
+---
+
+## Index
+
+| # | Title | Status | Date |
+|---|-------|--------|------|
+| [ADR-001](./ADR-001-monorepo-npm-workspaces.md) | Monorepo with npm workspaces | Accepted | 2026-06-21 |
+| [ADR-002](./ADR-002-patch-over-put.md) | Use PATCH (not PUT) for task updates | Accepted | 2026-06-22 |
+| [ADR-003](./ADR-003-error-response-shape.md) | Consistent error response shape | Accepted | 2026-06-22 |
+| [ADR-004](./ADR-004-delete-returns-row.md) | DELETE returns deleted row (200, not 204) | Accepted | 2026-06-22 |
+| [ADR-005](./ADR-005-dynamic-set-clause.md) | Dynamic SET clause via Object.entries | Accepted | 2026-06-22 |
+| [ADR-006](./ADR-006-surface-color-system.md) | Surface color system (background, header) | Accepted | 2026-06-21 |
+| [ADR-007](./ADR-007-priority-pill-palette.md) | Priority pill color palette | Accepted | 2026-06-21 |
+| [ADR-008](./ADR-008-done-state-styling.md) | Done-state styling (strikethrough + dimmed color) | Accepted | 2026-06-21 |
+| [ADR-009](./ADR-009-cors-origin-restriction.md) | Restrict CORS to frontend origin before deployment | Proposed | 2026-07-23 |
+| [ADR-010](./ADR-010-vite-api-url-env.md) | Use VITE_API_URL env variable for API base URL | Proposed | 2026-07-23 |
+
