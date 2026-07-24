@@ -18,7 +18,7 @@ export default function TaskList() {
     const [tasks, setTasks] = useState<Task[]>([]);
 
     useEffect(() => {
-        fetch('http://localhost:3000/tasks')
+        fetch(`${import.meta.env.VITE_API_URL}/tasks`)
             .then(res => {
                 if (!res.ok) throw new Error('Bad response'); //manually throw
                 return res.json()
