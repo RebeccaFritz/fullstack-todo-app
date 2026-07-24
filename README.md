@@ -19,6 +19,19 @@ todo-app/
     ├── package.json
     └── src/
 ```
+## Running the script
+
+**Terminal one**
+``` bash
+# start the server
+node backend/src/server.js
+```
+
+**Terminal two**
+``` bash
+# launch the web page 
+npm run dev:web
+```
 
 ## Testing with node, CURL, & PostgresSQL
 
