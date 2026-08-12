@@ -1,6 +1,6 @@
 # ADR-010: Use VITE_API_URL env variable for API base URL
 
-* Status: Proposed
+* Status: Accepted
 * Date: 2026-07-23
 
 ## Context and Problem Statement
@@ -27,9 +27,9 @@ for local vs. deployed environments without code changes.
 
 ## Decision Outcome
 
-Not yet decided. Leading option is `VITE_API_URL` via Vite's built-in env variable
-support — consistent with how Vite projects conventionally handle this, and requires
-no additional tooling.
+Chosen option: **VITE_API_URL via Vite's built-in env variable support**, defined
+in `packages/web/.env` (gitignored) and referenced as
+`import.meta.env.VITE_API_URL` in fetch calls throughout the frontend.
 
 ## Notes
 
