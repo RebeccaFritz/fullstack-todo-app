@@ -34,12 +34,16 @@ CREATE TABLE tasks (
 
 **What it is:** Instead of editing your table directly, you write small, numbered SQL files that describe *changes* over time (`001_create_tasks_table.sql`, `002_add_priority_check_constraint.sql`...). Running them in order rebuilds your database's history step by step.
 
+Migrations allow for the use of a schema migration tool to build a specific version of the schema. These tools can minimize the destruction of data in the database when a schema change is made. 
+
 **Why it matters:** If you ever need to set up the database on a new machine (or someone else needs to), you just run the migrations in order instead of trying to remember every change you made.
 
 **Gotchas:**
 - Never edit an old migration file once it's been run — add a *new* migration instead. Otherwise your migration history doesn't match what's actually in the database anymore.
 
-**Learn more:** [node-postgres migrations guide](https://node-postgres.com/) or look into a migration tool like `node-pg-migrate` later on.
+**Learn more:** 
+- [node-postgres migrations guide](https://node-postgres.com/) or look into a migration tool like `node-pg-migrate` later on.
+- [Schema migration wikipedia](https://en.wikipedia.org/wiki/Schema_migration)
 
 ---
 
