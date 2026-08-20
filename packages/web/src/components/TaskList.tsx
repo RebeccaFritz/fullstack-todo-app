@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
+import Task from "./Task";
+import type { Priority } from '@todo-app/shared';
 
 interface Task {
     id: number;
     title: string;
     description: string | null;
-    priority: string;
+    priority: Priority;
     is_done: boolean;
     created_at: string;
     due_date: string | null;
@@ -38,10 +40,14 @@ export default function TaskList() {
 
     // else: status === 'success'
     return (
-        <ul>
+        <>
             {tasks.map(task => (
-                <li key={task.id}>{task.title}</li> 
+                <Task 
+                    title={task.title} 
+                    priority={task.priority} 
+                    is_done={task.is_done}
+                    due_date={task.due_date}/>
             ))}
-        </ul>       
+        </>       
     )
 }

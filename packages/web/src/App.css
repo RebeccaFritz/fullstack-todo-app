@@ -15,3 +15,17 @@
 .main-content {
     flex: 1; /* takes up all remaining width automatically */
 }
+
+.task-list-container {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    margin: 10vh;
+    border-radius: 5vh;
+    border-width: medium;
+    border-style: solid;
+    height: 63vh;
+    width: 70.279vw;
+    align-content: flex-start;
+    padding: 5vh;
+}

@@ -1,0 +1,35 @@
+.task-container {
+    display: flex;
+    width: 18.95vw;
+    min-height: 6.25vh;
+    border-radius: 2vh;
+    margin: 0 5vh 2vh 5vh;
+    height: min-content;
+}
+
+.task-component {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.status {
+    width: 6.25vh;
+    align-items: center;
+}
+
+.title {
+    padding: 1.546vh 0vh;
+    width: 10.485vw;
+    text-align: left;
+    font-size: small;
+    line-height: 2.2vh;
+}
+
+.due-date {
+    padding: 1.546vh 0vh;
+    padding-right: 1.546vh;
+    text-align: right;
+    flex: 1;
+    font-size: 1.5vh;
+}
