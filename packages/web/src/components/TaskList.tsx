@@ -43,6 +43,7 @@ export default function TaskList() {
         <>
             {tasks.map(task => (
                 <Task 
+                    key={task.id}
                     title={task.title} 
                     priority={task.priority} 
                     is_done={task.is_done}
