@@ -7,11 +7,6 @@
     height: calc(100vh - 7vh); /* full viewport minus header */
 }
 
-.sidebar {
-    width: 16vw;
-    flex-shrink: 0; /* prevents sidebar from squishing */
-}
-
 .main-content {
     flex: 1; /* takes up all remaining width automatically */
 }
