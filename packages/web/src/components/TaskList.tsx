@@ -45,6 +45,7 @@ export default function TaskList() {
                 <Task 
                     key={task.id}
                     title={task.title} 
+                    description={task.description}
                     priority={task.priority} 
                     is_done={task.is_done}
                     due_date={task.due_date}/>

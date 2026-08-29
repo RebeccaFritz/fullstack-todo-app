@@ -16,14 +16,28 @@
 .status {
     width: 6.25vh;
     align-items: center;
+    cursor: pointer;
+}
+
+.task-body {
+    display: flex;
+    flex-direction: column;
+    padding: 1.546vh 0vh;
 }
 
 .title {
-    padding: 1.546vh 0vh;
     width: 10.485vw;
     text-align: left;
     font-size: small;
     line-height: 2.2vh;
+}
+
+.description {
+    font-size: 1.5vh;
+    padding: 1vh 0 0 1vh;
+    line-height: 1.5vh;
+    max-height: 17.46vh;
+    overflow: hidden;
 }
 
 .due-date {
