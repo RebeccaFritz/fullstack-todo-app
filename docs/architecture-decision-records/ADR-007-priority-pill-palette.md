@@ -1,6 +1,6 @@
 # ADR-007: Priority pill color palette
 
-* Status: Accepted
+* Status: Partially superseded by [ADR-12](./ADR-012-wcag-aa-pill-text-colors.md)
 * Date: 2026-06-21
 
 ## Context and Problem Statement

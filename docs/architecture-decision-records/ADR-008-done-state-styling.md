@@ -1,6 +1,6 @@
 # ADR-008: Done-state styling (strikethrough + dimmed priority color)
 
-* Status: Accepted
+* Status: Superseded by [ADR-011](./ADR-011-done-state-styling-v2.md)
 * Date: 2026-06-21
 
 ## Context and Problem Statement

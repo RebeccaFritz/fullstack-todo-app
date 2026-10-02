@@ -22,4 +22,6 @@ write a new ADR that supersedes the old one and link between them.
 | [ADR-008](./ADR-008-done-state-styling.md) | Done-state styling (strikethrough + dimmed color) | Accepted | 2026-06-21 |
 | [ADR-009](./ADR-009-cors-origin-restriction.md) | Restrict CORS to frontend origin before deployment | Proposed | 2026-07-23 |
 | [ADR-010](./ADR-010-vite-api-url-env.md) | Use VITE_API_URL env variable for API base URL | Proposed | 2026-07-23 |
+| [ADR-011](./ADR-011-done-state-styling-v2.md) | Done-state styling v2 (priority band + outline + strikethrough) | Accepted | 2026-10-01 |
+| [ADR-012](./ADR-012-wcag-aa-pill-text-colors.md) | Pill text colors meet WCAG AA | Accepted | 2026-10-01 |
 
