@@ -22,11 +22,11 @@ interface PriorityStyle {
 }
 
 export const priorityColors: Record<Priority, PriorityStyle> = {
-  urgent: { background: '#FF2D55', text: '#FFFFFF' },
-  high:   { background: '#FF7A00', text: '#FFFFFF' },
-  medium: { background: '#FFD23F', text: '#412402' },
-  low:    { background: '#00B8D9', text: '#042C53' },
-  none:   { background: '#9B8CFF', text: '#FFFFFF' },
+  urgent: { background: '#FF2D55', text: '#20060b' },
+  high:   { background: '#FF7A00', text: '#401f00' },
+  medium: { background: '#FFD23F', text: '#401f00' },
+  low:    { background: '#00B8D9', text: '#002e37' },
+  none:   { background: '#9B8CFF', text: '#272340' },
 };
 
 // Ordered list for sorting tasks by priority (most urgent first)
@@ -41,16 +41,6 @@ export function getPriorityStyle(priority: Priority): PriorityStyle {
 }
 
 export const doneTextDecoration = 'line-through';
-
-// Darker text color per priority, used on the dimmed "done" pill background
-// (the bright priority text color is too low-contrast once the pill is faded).
-const doneTextColors: Record<Priority, string> = {
-  urgent: '#7A1E33',
-  high: '#7A3D14',
-  medium: '#6B4E10',
-  low: '#1E5A66',
-  none: '#4A4470',
-};
 
 function hexToRgb(hex: string): { r: number; g: number; b: number } {
   const clean = hex.replace('#', '');
@@ -67,11 +57,11 @@ function hexToRgb(hex: string): { r: number; g: number; b: number } {
  * finished task still hints at what it used to be, just quieter.
  */
 export function getDoneStyle(priority: Priority): PriorityStyle {
-  const { background } = getPriorityStyle(priority);
+  const { background, text } = getPriorityStyle(priority);
   const { r, g, b } = hexToRgb(background);
   return {
     background: `rgba(${r}, ${g}, ${b}, 0.35)`,
-    text: doneTextColors[priority] ?? doneTextColors.none,
+    text
   };
 }
 
