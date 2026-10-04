@@ -73,3 +73,28 @@ export function getDoneStyle(priority: Priority): PriorityStyle {
 export function getTaskStyle(priority: Priority, isDone: boolean): PriorityStyle {
   return isDone ? getDoneStyle(priority) : getPriorityStyle(priority);
 }
+
+// ----- Font Styling -----------------------------------------
+
+export type FontType = 'header' | 'body' | 'small' | 'x-small';
+
+export interface FontStyle {
+  sizeRatio: number,
+  family: string,
+  weights: number[]
+}
+
+const fontFamilies: Record<'header' | 'body', string> = {
+  header : 'Playfair Display',
+  body : 'Schibsted Grotesk'
+}
+
+/**
+ * Styling information for the different font types used in the application
+ */
+export const fontStyles: Record<FontType, FontStyle> = {
+  'header': {sizeRatio: 6, family: fontFamilies.header , weights: [700]}, 
+  'body' : {sizeRatio: 1, family: fontFamilies.body, weights: [400, 700]},
+  'small' : {sizeRatio: 12/14, family: fontFamilies.body, weights: [400]},
+  'x-small' : {sizeRatio: 10/14, family: fontFamilies.body, weights: [400, 700]}
+}
