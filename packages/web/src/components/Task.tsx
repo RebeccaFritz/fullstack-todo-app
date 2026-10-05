@@ -1,5 +1,6 @@
 import React from "react";
 import { type Priority, getPriorityStyle} from '@todo-app/shared';
+import { getFontSize } from './Fonts';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Progress01Icon } from '@hugeicons/core-free-icons'; // `Progress04Icon` will be used for the "doing" state once the three state system is implemented
 import RadioButtonFilled from '../icons/RadioButtonFilled'
@@ -28,14 +29,14 @@ const Task: React.FC<TaskProps> = (props) => {
                 />
             </div>
             <div className="task-component task-body" style={{color: priorityStyle.text}}>
-                <div className="title task-component">
+                <div className="title task-component" style={{fontSize: getFontSize('body')}}>
                     {props.title}
                 </div>
                 <Description 
                     description={props.description}
                 />
             </div>
-            <div className="due-date task-component" style={{color: priorityStyle.text}}>
+            <div className="due-date task-component" style={{color: priorityStyle.text, fontSize: getFontSize('x-small')}}>
                 {formatDate(props.due_date)}
             </div>
         </div>
@@ -56,7 +57,11 @@ function StatusIcon({ status, color }: StatusIconProps) {
 
 function Description({ description }: { description: string | null }) {
     if (description !== null) {
-        return <div className="description">{description}</div>
+        return (
+            <div className="description" style={{fontSize: getFontSize('small')}}>
+                {description}
+            </div>
+        )
     }
 }
 

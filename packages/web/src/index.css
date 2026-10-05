@@ -3,16 +3,18 @@
   --heading: 'Playfair Display', system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
+  /* --base-size: 14; base font size in px */
+  font: 1rem / 1.45 var(--sans);
+  /*font-size: calc(var(--base-size)/1rem); */
+  letter-spacing: 0.01em;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  @media (max-width: 1024px) {
+  /* @media (max-width: 1024px) {
     font-size: 16px;
-  }
+  } */
 }
 
 #root {
