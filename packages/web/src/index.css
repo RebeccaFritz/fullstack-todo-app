@@ -1,16 +1,10 @@
 :root {
-  --text: #1D1B20;
-  --text-h: #042C53;
-  --bg: #E6F1FB;
-
   --sans: 'Schibsted Grotesk', system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: 'Playfair Display', system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
-  color: var(--text);
-  background: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
