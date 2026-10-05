@@ -75,8 +75,9 @@ fallback stacks and `@font-face` declarations on web, registered font names on m
 
 ## Follow-ups
 
-* Decide where the shared font assets folder lives and which formats it holds; watch for
-  the Metro monorepo symlink issue flagged in [ADR-001](./ADR-001-monorepo-npm-workspaces.md)
+* ~~Decide where the shared font assets folder lives and which formats it holds; watch for
+  the Metro monorepo symlink issue flagged in [ADR-001](./ADR-001-monorepo-npm-workspaces.md)~~ 
+  * The files are in `packages/shared/assets/fonts` and they are static `.ttf` files. I am not doing anything fancy with the fonts so I don't need the variable fonts on the web application anyway.
 * Decide the registered-name convention for mobile weights
 * Define fallback font stacks for web
 
