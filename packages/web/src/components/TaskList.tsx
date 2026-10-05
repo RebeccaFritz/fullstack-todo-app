@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import Task from "./Task";
-import type { Priority } from '@todo-app/shared';
+import { colors, type Priority } from '@todo-app/shared';
 
 interface Task {
     id: number;
@@ -40,16 +40,26 @@ export default function TaskList() {
 
     // else: status === 'success'
     return (
-        <>
-            {tasks.map(task => (
-                <Task 
-                    key={task.id}
-                    title={task.title} 
-                    description={task.description}
-                    priority={task.priority} 
-                    is_done={task.is_done}
-                    due_date={task.due_date}/>
-            ))}
-        </>       
+        <div className='task-list-container' style={{borderColor: colors.surfaceHeader}}>
+            <div className='task-list-header' style={{borderColor: colors.surfaceHeader}}>
+
+            </div>
+            <div className='task-list-contents' 
+                style={{ 
+                    // scrollbar styling for Firefox (::-webkit-scrollbar is not supported)
+                    scrollbarColor: `${colors.surfaceHeader} ${colors.background}`,
+                    scrollbarWidth: 'thin'
+                }}>
+                {tasks.map(task => (
+                    <Task 
+                        key={task.id}
+                        title={task.title} 
+                        description={task.description}
+                        priority={task.priority} 
+                        is_done={task.is_done}
+                        due_date={task.due_date}/>
+                ))}
+            </div>
+        </div>       
     )
 }

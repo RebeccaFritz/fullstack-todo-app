@@ -10,9 +10,7 @@ export default function App() {
             <div className="main-wrapper">
                 <Sidebar />
                 <div className="main-content">
-                    <div className='task-list-container' style={{borderColor: colors.surfaceHeader}}>
-                        <TaskList />
-                    </div>
+                    <TaskList />
                 </div>
             </div>
         </div>

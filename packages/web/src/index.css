@@ -1,20 +1,19 @@
 :root {
+  /* ----- Color Variables -------------------------------------- */
+  --background: white;
+  --surfaceHeader: black;
+
+  /* ----- Font Things ------------------------------------------ */
   --sans: 'Schibsted Grotesk', system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: 'Playfair Display', system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
-  /* --base-size: 14; base font size in px */
   font: 1rem / 1.45 var(--sans);
-  /*font-size: calc(var(--base-size)/1rem); */
   letter-spacing: 0.01em;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  /* @media (max-width: 1024px) {
-    font-size: 16px;
-  } */
 }
 
 #root {
