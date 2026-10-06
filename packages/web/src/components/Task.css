@@ -29,6 +29,8 @@
     width: 10.485vw;
     text-align: left;
     line-height: 2.2vh;
+    font-size: var(--body-font);
+    font-weight: 700;
 }
 
 .description {
@@ -36,6 +38,7 @@
     line-height: 1.5vh;
     max-height: 17.46vh;
     overflow: hidden;
+    font-size: var(--body-font);
 }
 
 .due-date {
@@ -43,4 +46,5 @@
     padding-right: 1.546vh;
     text-align: right;
     flex: 1;
+    font-size: var(--x-small-font);
 }

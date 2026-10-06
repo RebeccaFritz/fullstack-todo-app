@@ -7,6 +7,11 @@
   --text-secondary: white;
 
   /* ----- Font Things ------------------------------------------ */
+  --header-font: 1rem;
+  --body-font: 1rem;
+  --small-font: 1rem;
+  --x-small-font: 1rem;
+
   --sans: 'Schibsted Grotesk', system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: 'Playfair Display', system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;

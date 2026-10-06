@@ -2,7 +2,7 @@ import{ colors, type FontType, fontStyles } from '@todo-app/shared';
 
 const root = document.documentElement;
 
-export function setColors() {
+function setColors() {
     root.style.setProperty('--background', colors.background);
     root.style.setProperty('--surface-header', colors.surfaceHeader);
     root.style.setProperty('--text-on-header', colors.textOnHeader);
@@ -15,6 +15,18 @@ export function setColors() {
  */
 const baseSize = 14/16 
 
-export function getFontSize(size: FontType) {
+function getFontSize(size: FontType) {
     return `calc(${fontStyles[size].sizeRatio} * ${baseSize}rem)`;
+}
+
+function setFontSize() {
+    root.style.setProperty('--header-font', getFontSize('header'));
+    root.style.setProperty('--body-font', getFontSize('body'));
+    root.style.setProperty('--small-font', getFontSize('small'));
+    root.style.setProperty('--x-small-font', getFontSize('x-small'));
+}
+
+export function applyTheme() {
+    setColors();
+    setFontSize();
 }
