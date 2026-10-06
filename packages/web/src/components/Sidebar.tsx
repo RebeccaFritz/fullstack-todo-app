@@ -1,4 +1,4 @@
-import { colors, priorityColors } from '@todo-app/shared'
+import { priorityColors } from '@todo-app/shared'
 // import StarIconFilled from '../icons/StarIconFilled' For use when the filter button is clicked
 import { HugeiconsIcon } from '@hugeicons/react';
 import StarIcon from '@hugeicons/core-free-icons/StarIcon'
@@ -6,7 +6,7 @@ import "./Sidebar.css"
 
 export default function Sidebar() {
     return (
-        <div className="sidebar" style={{backgroundColor: colors.surfaceHeader}}>
+        <div className="sidebar">
             <PriorityFilter />
             <div style={{flex: 1}}></div>
         </div>
@@ -27,8 +27,7 @@ const StarStyling = [
 
 function PriorityFilter() {
     return (
-        <div className="sidebar" style={{backgroundColor: colors.surfaceHeader}}>
-            <div className='priority-filters-spiral'>
+        <div className='priority-filters-spiral'>
                 {StarStyling.map((priority, index) => {
                     return (
                         <HugeiconsIcon
@@ -45,7 +44,5 @@ function PriorityFilter() {
                     )
                 })}
             </div>
-            <div style={{flex: 1}}></div>
-        </div>
     )
 }

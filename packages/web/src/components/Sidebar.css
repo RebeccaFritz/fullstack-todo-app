@@ -3,6 +3,7 @@
     flex-shrink: 0; /* prevents sidebar from squishing */
     display: flex;
     flex-direction: column;
+    background-color: var(--surface-header);
 }
 
 .priority-filters-spiral {

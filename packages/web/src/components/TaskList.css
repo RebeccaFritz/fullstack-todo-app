@@ -1,0 +1,64 @@
+.task-list-container {
+    display: flex;
+    flex-direction: column;
+    margin: 3.5rem 4rem;
+    height: calc(100% - 7rem);
+    border-radius: 1.5625rem;
+    border: 0.0625rem solid var(--surface-header);
+    overflow: hidden;
+}
+
+.task-list-header {
+    display: flex;
+    height: 3rem;
+    padding: 0.5rem 1.5rem;
+    border-bottom: 0.0625rem solid var(--surface-header);
+}
+
+.task-list-contents {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    padding: 1rem;
+    overflow: scroll;
+    /* scrollbar styling for Firefox (::-webkit-scrollbar is not supported) */
+    scrollbar-color: var(--surface-header) var(--background);
+    scrollbar-width: thin;
+}
+
+/* Scrollbar styling for Chrome, Edge, Safari using ::-webkit-scrollbar */
+.task-list-contents::-webkit-scrollbar {
+    width: 0.5px;
+    height: 0.5px;
+}
+
+.task-list-contents::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+.task-list-contents::-webkit-scrollbar-thumb {
+    background-color: var(--surface-header);
+    border-radius: 62.5px;
+}
+
+.applied-filters {
+    flex: 4;
+}
+
+.task-list-button {
+    background-color: var(--background);
+    color: var(--surface-header);
+    padding: 0.3rem;
+    height: calc(35px + 0.6rem); 
+    border: none;
+    margin: 0rem 0.25rem;
+    cursor: pointer;
+}
+
+.task-list-button:hover {
+    background-color: var(--surface-header);
+    color: var(--text-on-header);
+    height: calc(35px + 0.6rem);
+    border-radius: 1rem;
+}

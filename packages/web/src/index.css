@@ -1,7 +1,10 @@
 :root {
   /* ----- Color Variables -------------------------------------- */
   --background: white;
-  --surfaceHeader: black;
+  --surface-header: white;
+  --text-on-header: white;
+  --text-primary: white;
+  --text-secondary: white;
 
   /* ----- Font Things ------------------------------------------ */
   --sans: 'Schibsted Grotesk', system-ui, 'Segoe UI', Roboto, sans-serif;
@@ -23,6 +26,7 @@
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+  background-color: var(--background);
 }
 
 @font-face {

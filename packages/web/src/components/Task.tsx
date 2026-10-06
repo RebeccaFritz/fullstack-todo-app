@@ -1,6 +1,6 @@
 import React from "react";
 import { type Priority, getPriorityStyle} from '@todo-app/shared';
-import { getFontSize } from './Fonts';
+import { getFontSize } from '../applyTheme';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Progress01Icon } from '@hugeicons/core-free-icons'; // `Progress04Icon` will be used for the "doing" state once the three state system is implemented
 import RadioButtonFilled from '../icons/RadioButtonFilled'

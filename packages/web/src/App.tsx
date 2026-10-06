@@ -1,12 +1,11 @@
-import { colors } from '@todo-app/shared';
 import "./App.css";
 import TaskList from "./components/TaskList";
 import Sidebar from './components/Sidebar';
 
 export default function App() {
     return (
-        <div style={{backgroundColor: colors.background}}>
-            <div className="header" style={{backgroundColor: colors.surfaceHeader}}></div> 
+        <div>
+            <div className="header"></div> 
             <div className="main-wrapper">
                 <Sidebar />
                 <div className="main-content">

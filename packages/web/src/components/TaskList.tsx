@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react';
 import Task from "./Task";
-import { colors, type Priority } from '@todo-app/shared';
+import { type Priority } from '@todo-app/shared';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { ArrowUpDownIcon, PlusSignIcon} from '@hugeicons/core-free-icons';
+import "./TaskList.css";
 
 interface Task {
     id: number;
@@ -40,16 +43,17 @@ export default function TaskList() {
 
     // else: status === 'success'
     return (
-        <div className='task-list-container' style={{borderColor: colors.surfaceHeader}}>
-            <div className='task-list-header' style={{borderColor: colors.surfaceHeader}}>
-
+        <div className='task-list-container'>
+            <div className='task-list-header'>
+                <div className='applied-filters'></div>
+                <button className='task-list-button' aria-label='add task'>
+                    <HugeiconsIcon icon={PlusSignIcon} size={35} strokeWidth={1.5}/>
+                </button>
+                <button className='task-list-button' aria-label='filter tasks'>
+                    <HugeiconsIcon icon={ArrowUpDownIcon} size={35} strokeWidth={1.5}/>
+                </button>
             </div>
-            <div className='task-list-contents' 
-                style={{ 
-                    // scrollbar styling for Firefox (::-webkit-scrollbar is not supported)
-                    scrollbarColor: `${colors.surfaceHeader} ${colors.background}`,
-                    scrollbarWidth: 'thin'
-                }}>
+            <div className='task-list-contents'>
                 {tasks.map(task => (
                     <Task 
                         key={task.id}
