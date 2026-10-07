@@ -21,21 +21,24 @@ const Task: React.FC<TaskProps> = (props) => {
 
     return (
         <div className="task-container" style={{backgroundColor: priorityStyle.background}}>
-            <div className="status task-component">
+            <button 
+                className="status-button" 
+                style={{
+                    color: priorityStyle.text,
+                    backgroundColor: priorityStyle.background}}>
                 <StatusIcon 
                     status={props.is_done} 
-                    color={priorityStyle.text}
                 />
-            </div>
-            <div className="task-component task-body" style={{color: priorityStyle.text}}>
-                <div className="title task-component">
+            </button>
+            <div className="task-body" style={{color: priorityStyle.text}}>
+                <div className="title">
                     {props.title}
                 </div>
                 <Description 
                     description={props.description}
                 />
             </div>
-            <div className="due-date task-component" style={{color: priorityStyle.text}}>
+            <div className="due-date" style={{color: priorityStyle.text}}>
                 {formatDate(props.due_date)}
             </div>
         </div>
@@ -44,14 +47,13 @@ const Task: React.FC<TaskProps> = (props) => {
 
 interface StatusIconProps {
     status: boolean;
-    color: string;
 }
 
-function StatusIcon({ status, color }: StatusIconProps) {
+function StatusIcon({ status }: StatusIconProps) {
     if (status) {
-        return <RadioButtonFilled color={color} className="status-icon"/>
+        return <RadioButtonFilled className="status-icon"/>
     } 
-    return <HugeiconsIcon icon={Progress01Icon} size={24} color={color} strokeWidth={1.5} className="status-icon"/>
+    return <HugeiconsIcon icon={Progress01Icon} size={24} strokeWidth={1.5} className="status-icon"/>
 }
 
 function Description({ description }: { description: string | null }) {
