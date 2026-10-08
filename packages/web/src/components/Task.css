@@ -8,6 +8,8 @@
     padding: 0.5rem 0.5rem 0.5rem 0rem;
     border-width: 0.3rem;
     border-style: solid;
+    break-inside: avoid;
+    margin-bottom: 1rem;
 }
 
 .status-button {

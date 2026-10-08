@@ -53,16 +53,18 @@ export default function TaskList() {
                     <HugeiconsIcon icon={ArrowUpDownIcon} size={35} strokeWidth={1.5}/>
                 </button>
             </div>
-            <div className='task-list-contents'>
-                {tasks.map(task => (
-                    <Task 
-                        key={task.id}
-                        title={task.title} 
-                        description={task.description}
-                        priority={task.priority} 
-                        is_done={task.is_done}
-                        due_date={task.due_date}/>
-                ))}
+            <div className='task-list-scroller'>
+                <div className='task-list-contents'>
+                    {tasks.map(task => (
+                        <Task 
+                            key={task.id}
+                            title={task.title} 
+                            description={task.description}
+                            priority={task.priority} 
+                            is_done={task.is_done}
+                            due_date={task.due_date}/>
+                    ))}
+                </div>
             </div>
         </div>       
     )
