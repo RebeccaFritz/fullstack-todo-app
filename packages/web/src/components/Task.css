@@ -6,6 +6,8 @@
     border-radius: 0.75rem;
     gap: 0.5rem;
     padding: 0.5rem 0.5rem 0.5rem 0rem;
+    border-width: 0.3rem;
+    border-style: solid;
 }
 
 .status-button {
@@ -14,7 +16,7 @@
     padding: 0;
     height: calc(100% + 1rem);
     width: calc(1.5rem + 1rem); /* 24px + padding */
-    border-radius: 0.75rem 0rem 0rem 0.75rem;
+    border-radius: 0.45rem 0rem 0rem 0.45rem;
 }
 
 .status-icon:hover {
@@ -23,6 +25,11 @@
 
 .task-body {
     display: grid;
+    padding-left: 0.5rem;
+}
+
+.done-text {
+    text-decoration: line-through;
 }
 
 .title {

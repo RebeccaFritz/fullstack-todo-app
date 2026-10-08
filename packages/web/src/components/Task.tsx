@@ -1,5 +1,5 @@
 import React from "react";
-import { type Priority, getPriorityStyle} from '@todo-app/shared';
+import { type Priority, getPriorityStyle, getTaskStyle} from '@todo-app/shared';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Progress01Icon } from '@hugeicons/core-free-icons'; // `Progress04Icon` will be used for the "doing" state once the three state system is implemented
 import RadioButtonFilled from '../icons/RadioButtonFilled'
@@ -17,20 +17,25 @@ interface TaskProps { // TO DO: This will be the same as the TaskProps interface
 }
 
 const Task: React.FC<TaskProps> = (props) => {
-    const priorityStyle = getPriorityStyle(props.priority);
+    const priorityStyle = getTaskStyle(props.priority, props.is_done);
+    let bodyClass = props.is_done ? "task-body done-text" : "task-body";
 
     return (
-        <div className="task-container" style={{backgroundColor: priorityStyle.background}}>
+        <div className="task-container" 
+            style={{
+                backgroundColor: priorityStyle.background,
+                borderColor: priorityStyle.banner
+        }}>
             <button 
                 className="status-button" 
                 style={{
                     color: priorityStyle.text,
-                    backgroundColor: priorityStyle.background}}>
+                    backgroundColor: priorityStyle.banner}}>
                 <StatusIcon 
                     status={props.is_done} 
                 />
             </button>
-            <div className="task-body" style={{color: priorityStyle.text}}>
+            <div className={bodyClass} style={{color: priorityStyle.text}}>
                 <div className="title">
                     {props.title}
                 </div>

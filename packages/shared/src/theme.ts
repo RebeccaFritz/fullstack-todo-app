@@ -17,16 +17,17 @@ export const colors = {
 export type Priority = 'urgent' | 'high' | 'medium' | 'low' | 'none';
 
 interface PriorityStyle {
+  banner: string;
   background: string;
   text: string;
 }
 
 export const priorityColors: Record<Priority, PriorityStyle> = {
-  urgent: { background: '#FF2D55', text: '#20060b' },
-  high:   { background: '#FF7A00', text: '#401f00' },
-  medium: { background: '#FFD23F', text: '#401f00' },
-  low:    { background: '#00B8D9', text: '#002e37' },
-  none:   { background: '#9B8CFF', text: '#272340' },
+  urgent: { banner: '#FF2D55', background: '#FF2D55', text: '#20060b' },
+  high:   { banner: '#FF7A00', background: '#FF7A00', text: '#401f00' },
+  medium: { banner: '#FFD23F', background: '#FFD23F', text: '#401f00' },
+  low:    { banner: '#00B8D9', background: '#00B8D9', text: '#002e37' },
+  none:   { banner: '#9B8CFF', background: '#9B8CFF', text: '#272340' },
 };
 
 // Ordered list for sorting tasks by priority (most urgent first)
@@ -60,6 +61,7 @@ export function getDoneStyle(priority: Priority): PriorityStyle {
   const { background, text } = getPriorityStyle(priority);
   const { r, g, b } = hexToRgb(background);
   return {
+    banner: background,
     background: `rgba(${r}, ${g}, ${b}, 0.35)`,
     text
   };
