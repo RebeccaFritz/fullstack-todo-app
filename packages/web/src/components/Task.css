@@ -33,16 +33,3 @@
 .done-text {
     text-decoration: line-through;
 }
-
-.title {
-    font-size: var(--body-font);
-    font-weight: 700;
-}
-
-.description {
-    font-size: var(--body-font);
-}
-
-.due-date {
-    font-size: var(--x-small-font);
-}

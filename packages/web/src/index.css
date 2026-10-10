@@ -61,3 +61,27 @@
 body {
   margin: 0;
 }
+
+/* Typography classes */
+
+.header-font {
+  font-size: var(--header-font);
+  font-weight: 700;
+}
+
+.body-font {
+  font-size: var(--body-font);
+}
+
+.body-font--bold {
+  font-size: var(--body-font);
+  font-weight: 700;
+}
+
+.small-font {
+  font-size: var(--small-font);
+}
+
+.x-small-font {
+  font-size: var(--x-small-font);
+}

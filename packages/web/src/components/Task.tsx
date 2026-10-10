@@ -36,14 +36,14 @@ const Task: React.FC<TaskProps> = (props) => {
                 />
             </button>
             <div className={bodyClass} style={{color: priorityStyle.text}}>
-                <div className="title">
+                <div className="body-font--bold">
                     {props.title}
                 </div>
                 <Description 
                     description={props.description}
                 />
             </div>
-            <div className="due-date" style={{color: priorityStyle.text}}>
+            <div className="x-small-font" style={{color: priorityStyle.text}}>
                 {formatDate(props.due_date)}
             </div>
         </div>
@@ -64,7 +64,7 @@ function StatusIcon({ status }: StatusIconProps) {
 function Description({ description }: { description: string | null }) {
     if (description !== null) {
         return (
-            <div className="description">
+            <div className="body-font">
                 {description}
             </div>
         )
