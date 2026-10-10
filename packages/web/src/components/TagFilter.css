@@ -1,0 +1,37 @@
+.tag-filter {
+    border: 0.15rem solid var(--text-on-header);
+    border-radius: 0.75rem;
+    width: 11rem;
+}
+
+.tag-filter__icon {
+    color: var(--text-on-header);
+    background-color: var(--surface-header);
+    position: relative;
+    top: -0.5rem;
+    left: -0.75rem;
+    padding: 0.25rem;
+    border-radius: 0rem 0rem 1.5rem 0rem;
+}
+
+.tag-filter__tag-list {
+    padding: 0.5rem;
+    top: -2.25rem;
+    position: relative;
+}
+
+.tag-filter__button {
+    background-color: var(--text-on-header);
+    border: 0.075rem solid var(--surface-header);
+    color: var(--surface-header);
+    border-radius: 0.75rem;
+    padding: 0.25rem 0.4rem;
+    margin: 0.1rem;
+}
+
+.tag-filter__button:hover {
+    background-color: transparent;
+    border: 0.075rem solid var(--text-on-header);
+    color: var(--text-on-header);
+    border-radius: 0.75rem;
+}
