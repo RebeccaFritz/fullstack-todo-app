@@ -4,13 +4,11 @@ import Sidebar from './components/Sidebar';
 
 export default function App() {
     return (
-        <div>
+        <div className="grid">
             <div className="header"></div> 
-            <div className="main-wrapper">
-                <Sidebar />
-                <div className="main-content">
-                    <TaskList />
-                </div>
+            <Sidebar />
+            <div className="main">
+                <TaskList />
             </div>
         </div>
     );

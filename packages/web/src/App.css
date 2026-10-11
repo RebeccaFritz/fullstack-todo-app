@@ -1,13 +1,19 @@
 .header {
-    height: 7vh;
+    height: 3rem;
     background-color: var(--surface-header);
+    grid-area: header;
 }
 
-.main-wrapper {
-    display: flex;
-    height: calc(100vh - 7vh); /* full viewport minus header */
+.grid {
+    display: grid;
+    grid-template-columns: 15rem auto;
+    grid-template-rows: 3rem auto;
+    grid-template-areas:
+        'header header'
+        'sidebar main';
 }
 
-.main-content {
+.main {
     flex: 1; /* takes up all remaining width automatically */
+    grid-area: main;
 }

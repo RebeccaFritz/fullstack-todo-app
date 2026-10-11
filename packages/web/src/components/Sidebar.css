@@ -1,7 +1,8 @@
 .sidebar {
-    width: 16vw; /* 19.2 rem */
+    width: 15rem; 
     background-color: var(--surface-header);
     /* grid display rules */
+    grid-area: sidebar; 
     display: grid;
     grid-template-columns: auto;
     grid-template-rows: [row1] 1fr [row2] 2fr;
