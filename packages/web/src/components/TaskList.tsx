@@ -51,26 +51,26 @@ export default function TaskList() {
 
     // else: status === 'success'
     return (
-        <div className='task-list-container'>
-            <div className='task-list-header'>
-                <div className='applied-filters'></div>
+        <div className='task-list'>
+            <div className='task-list__header'>
+                <div className='task-list__header-content'></div>
                 <button 
-                    className='task-list-button' 
+                    className='task-list__header-button' 
                     onClick={() => handleAddTaskClick()}
                     aria-label='add task'
                 >
                     <HugeiconsIcon icon={PlusSignIcon} size={35} strokeWidth={1.5}/>
                 </button>
                 <button 
-                    className='task-list-button' 
+                    className='task-list__header-button' 
                     onClick={() => handleSortTasksClick()}
                     aria-label='sort tasks'
                 >
                     <HugeiconsIcon icon={ArrowUpDownIcon} size={35} strokeWidth={1.5}/>
                 </button>
             </div>
-            <div className='task-list-scroller'>
-                <div className='task-list-contents'>
+            <div className='task-list__main-scroller'>
+                <div className='task-list__main-content'>
                     {tasks.map(task => (
                         <Task 
                             key={task.id}

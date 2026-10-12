@@ -68,12 +68,12 @@ Example:
 
 Example:
 ```css
-/* region Typography Classes */
+/* #region Typography Classes */
 
 .header-font { }
 .body-font { }
 
-/* endregion */
+/* #endregion */
 ```
 
 * Good, because explicit and unambiguous start and end points

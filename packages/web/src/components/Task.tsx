@@ -18,20 +18,20 @@ interface TaskProps { // TO DO: This will be the same as the TaskProps interface
 
 const Task: React.FC<TaskProps> = (props) => {
     const priorityStyle = getTaskStyle(props.priority, props.is_done);
-    let bodyClass = props.is_done ? "task-body done-text" : "task-body";
+    let mainClass = props.is_done ? "task__main strike" : "task__main";
 
     const handleTaskClick = () => {
         console.info('TODO: Add onClick logic \n\n File: Task.tsx');
     }
 
     return (
-        <div className="task-container" 
+        <div className="task" 
             style={{
                 backgroundColor: priorityStyle.background,
                 borderColor: priorityStyle.banner
         }}>
             <button 
-                className="status-button" 
+                className="task__button" 
                 style={{
                     color: priorityStyle.text,
                     backgroundColor: priorityStyle.banner}}
@@ -42,8 +42,8 @@ const Task: React.FC<TaskProps> = (props) => {
                     status={props.is_done} 
                 />
             </button>
-            <div className={bodyClass} style={{color: priorityStyle.text}}>
-                <div className="body-font--bold">
+            <div className={mainClass} style={{color: priorityStyle.text}}>
+                <div className="body-font bold">
                     {props.title}
                 </div>
                 <Description 
@@ -63,9 +63,9 @@ interface StatusIconProps {
 
 function StatusIcon({ status }: StatusIconProps) {
     if (status) {
-        return <RadioButtonFilled className="status-icon"/>
+        return <RadioButtonFilled className="task__button-icon"/>
     } 
-    return <HugeiconsIcon icon={Progress01Icon} size={24} strokeWidth={1.5} className="status-icon"/>
+    return <HugeiconsIcon icon={Progress01Icon} size={24} strokeWidth={1.5} className="task__button-icon"/>
 }
 
 function Description({ description }: { description: string | null }) {

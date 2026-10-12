@@ -34,7 +34,7 @@ export default function PriorityFilter() {
                     }}
                 >
                     <HugeiconsIcon
-                        className='star-icon'
+                        className='priority-filter__icon'
                         icon={StarIcon}
                         size={priority.size}
                         color={priority.color}

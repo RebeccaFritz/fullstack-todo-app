@@ -1,4 +1,4 @@
-.task-container {
+.task {
     display: grid;
     grid-template-columns: 2rem auto 0fr;
     align-items: center;
@@ -12,22 +12,17 @@
     margin-bottom: 1rem;
 }
 
-.status-button {
+.task__button {
     height: calc(100% + 1rem);
     width: calc(1.5rem + 1rem); /* 24px + padding */
     border-radius: 0.45rem 0rem 0rem 0.45rem;
 }
 
-.status-icon:hover {
-    /* color: color-mix(in srgb, transparent 50%, currentcolor 50%); */
+.task__button-icon:hover {
     transform: scale(1.1);
 }
 
-.task-body {
+.task__main {
     display: grid;
     padding-left: 0.5rem;
-}
-
-.done-text {
-    text-decoration: line-through;
 }

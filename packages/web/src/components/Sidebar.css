@@ -1,11 +1,12 @@
 .sidebar {
     width: 15rem; 
     background-color: var(--surface-header);
-    /* grid display rules */
+    /* #region grid display rules */
     grid-area: sidebar; 
     display: grid;
     grid-template-columns: auto;
     grid-template-rows: [row1] 1fr [row2] 2fr;
     justify-content: center;
     align-items: start;
+    /* #endregion */
 }

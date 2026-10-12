@@ -1,12 +1,16 @@
 :root {
-  /* ----- Color Variables -------------------------------------- */
+  /* #region Color Variables */
+
   --background: white;
   --surface-header: white;
   --text-on-header: white;
   --text-primary: white;
   --text-secondary: white;
 
-  /* ----- Font Things ------------------------------------------ */
+  /* #endregion */
+
+  /* #region Font Things */
+
   --header-font: 1rem;
   --body-font: 1rem;
   --small-font: 1rem;
@@ -22,6 +26,8 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* #endregion */
 }
 
 #root {
@@ -34,6 +40,7 @@
   background-color: white;
 }
 
+/* #region @font-face definitions */
 @font-face {
   font-family: 'Schibsted Grotesk';
   src: url(../../shared/assets/fonts/Schibsted_Grotesk/SchibstedGrotesk-Regular.ttf) format("truetype"); 
@@ -58,11 +65,9 @@
   font-display: swap;
 }
 
-body {
-  margin: 0;
-}
+/* #endregion */
 
-/* ********************* Typography classes ********************* */
+/* #region Typography classes */
 
 .header-font {
   font-size: var(--header-font);
@@ -73,11 +78,6 @@ body {
   font-size: var(--body-font);
 }
 
-.body-font--bold {
-  font-size: var(--body-font);
-  font-weight: 700;
-}
-
 .small-font {
   font-size: var(--small-font);
 }
@@ -86,7 +86,25 @@ body {
   font-size: var(--x-small-font);
 }
 
-/* ******************* Update default styling ******************* */
+/* #endregion */
+
+/* #region Typography styling */
+
+.strike {
+  text-decoration: line-through;
+}
+
+.bold {
+  font-weight: 700;
+}
+
+/* #endregion
+
+/* #region Update default styling */
+
+body {
+  margin: 0;
+}
 
 button {
   background: none;
@@ -94,3 +112,5 @@ button {
   padding: 0;
   cursor: pointer;
 }
+
+/* #endregion */

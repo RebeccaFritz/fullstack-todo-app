@@ -10,6 +10,6 @@
     transition: transform 0.2s ease;
 }
 
-.priority-filter__button .star-icon:hover {
+.priority-filter__button .priority-filter__icon:hover {
     transform: scale(1.1);
 }
