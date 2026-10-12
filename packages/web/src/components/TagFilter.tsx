@@ -42,8 +42,17 @@ export default function TagFilter() {
 }
 
 function Tag({ title }: {title: string}) {
+    const handleTagClick = () => {
+        console.log(`Filtered by ${title} tag`);
+        console.info('TODO: Add filter logic \n\n File: TagFilter.tsx');
+    }
+
     return (
-        <button className="tag-filter__button small-font">
+        <button 
+            className="tag-filter__button small-font"
+            onClick={() => handleTagClick()}
+            aria-label={`Filter by ${title} tag`}
+        >
             {title}
         </button>
     )

@@ -22,6 +22,14 @@ export default function TaskList() {
     const [status, setStatus] = useState<FetchStatus>('loading');
     const [tasks, setTasks] = useState<Task[]>([]);
 
+    const handleAddTaskClick = () => {
+        console.info('TODO: Add add task logic \n\n File: TaskList.tsx');
+    }
+
+    const handleSortTasksClick = () => {
+        console.info('TODO: Add sort logic \n\n File: TaskList.tsx');
+    }
+
     useEffect(() => {
         fetch(`${import.meta.env.VITE_API_URL}/tasks`)
             .then(res => {
@@ -46,10 +54,18 @@ export default function TaskList() {
         <div className='task-list-container'>
             <div className='task-list-header'>
                 <div className='applied-filters'></div>
-                <button className='task-list-button' aria-label='add task'>
+                <button 
+                    className='task-list-button' 
+                    onClick={() => handleAddTaskClick()}
+                    aria-label='add task'
+                >
                     <HugeiconsIcon icon={PlusSignIcon} size={35} strokeWidth={1.5}/>
                 </button>
-                <button className='task-list-button' aria-label='filter tasks'>
+                <button 
+                    className='task-list-button' 
+                    onClick={() => handleSortTasksClick()}
+                    aria-label='sort tasks'
+                >
                     <HugeiconsIcon icon={ArrowUpDownIcon} size={35} strokeWidth={1.5}/>
                 </button>
             </div>

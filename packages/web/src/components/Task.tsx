@@ -20,6 +20,10 @@ const Task: React.FC<TaskProps> = (props) => {
     const priorityStyle = getTaskStyle(props.priority, props.is_done);
     let bodyClass = props.is_done ? "task-body done-text" : "task-body";
 
+    const handleTaskClick = () => {
+        console.info('TODO: Add onClick logic \n\n File: Task.tsx');
+    }
+
     return (
         <div className="task-container" 
             style={{
@@ -30,7 +34,10 @@ const Task: React.FC<TaskProps> = (props) => {
                 className="status-button" 
                 style={{
                     color: priorityStyle.text,
-                    backgroundColor: priorityStyle.banner}}>
+                    backgroundColor: priorityStyle.banner}}
+                onClick={() => handleTaskClick()}
+                aria-label={`Update task status`}
+            >
                 <StatusIcon 
                     status={props.is_done} 
                 />
