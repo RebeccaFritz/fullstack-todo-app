@@ -13,9 +13,6 @@
 }
 
 .status-button {
-    border: none;
-    cursor: pointer;
-    padding: 0;
     height: calc(100% + 1rem);
     width: calc(1.5rem + 1rem); /* 24px + padding */
     border-radius: 0.45rem 0rem 0rem 0.45rem;

@@ -54,9 +54,7 @@
     color: var(--surface-header);
     padding: 0.3rem;
     height: calc(35px + 0.6rem); 
-    border: none;
     margin: 0rem 0.25rem;
-    cursor: pointer;
 }
 
 .task-list-button:hover {

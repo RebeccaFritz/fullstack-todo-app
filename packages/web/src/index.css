@@ -62,7 +62,7 @@ body {
   margin: 0;
 }
 
-/* Typography classes */
+/* ********************* Typography classes ********************* */
 
 .header-font {
   font-size: var(--header-font);
@@ -84,4 +84,13 @@ body {
 
 .x-small-font {
   font-size: var(--x-small-font);
+}
+
+/* ******************* Update default styling ******************* */
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
