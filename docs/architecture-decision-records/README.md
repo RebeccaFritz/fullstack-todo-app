@@ -26,4 +26,6 @@ write a new ADR that supersedes the old one and link between them.
 | [ADR-012](./ADR-012-wcag-aa-pill-text-colors.md) | Pill text colors meet WCAG AA | Accepted | 2026-10-01 |
 | [ADR-013](./ADR-013-font-families.md) | Font families (Schibsted Grotesk body, Playfair Display headings) | Accepted | 2026-10-04 |
 | [ADR-014](./ADR-014-font-size-scale.md) | Font size scale as ratios, rem-based on web | Accepted | 2026-10-04 |
+| [ADR-015](./ADR-015-css-class-naming-convention.md) | BEM naming convention for CSS classes | Accepted | 2026-10-12 |
+| [ADR-016](./ADR-016-css-comment-convention.md) | Use region/endregion comments to organize CSS files | Accepted | 2026-10-12 |
 
