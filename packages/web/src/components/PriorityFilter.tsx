@@ -1,39 +1,47 @@
 import { priorityColors } from '@todo-app/shared'
 // import StarIconFilled from '../icons/StarIconFilled' For use when the filter button is clicked
 import { HugeiconsIcon } from '@hugeicons/react';
-import StarIcon from '@hugeicons/core-free-icons/StarIcon'
-import "./PriorityFilter.css"
-
-console.info("TO DO: decide which file vhToPx and pxToVh should live in. I suspect these will be used more than once");
-// const vhToPx = (vh: number) => (vh / 100) * window.innerHeight;
-const pxToVh = (px: number) => (px / window.innerHeight) * 100;
+import StarIcon from '@hugeicons/core-free-icons/StarIcon';
+import "./PriorityFilter.css";
 
 const StarStyling = [
-    { size: 35, color: priorityColors.none.background, strokeWidth: 2.2, x: 0.3, y: 0},      // none
-    { size: 45, color: priorityColors.low.background, strokeWidth: 1.9, x: 2, y: pxToVh(45) + 11 },       // low
-    { size: 60, color: priorityColors.medium.background, strokeWidth: 1.5, x: -2.7, y: 4.6 },    // medium
-    { size: 75, color: priorityColors.high.background, strokeWidth: 1.5, x: -2.4, y: 15 },      // high
-    { size: 90, color: priorityColors.urgent.background, strokeWidth: 1.2, x: 3, y: pxToVh(45) },     // urgent
+    { size: 35, color: priorityColors.none.background, strokeWidth: 2.2, x: 0.16, y: 0},      // none
+    { size: 45, color: priorityColors.low.background, strokeWidth: 1.9, x: 2.2, y: 7.5 },       // low
+    { size: 60, color: priorityColors.medium.background, strokeWidth: 1.5, x: -3.24, y: 2 },    // medium
+    { size: 75, color: priorityColors.high.background, strokeWidth: 1.5, x: -2.4, y: 6.625 },      // high
+    { size: 85, color: priorityColors.urgent.background, strokeWidth: 1.2, x: 3.6, y: 2.75 },     // urgent
 ];
 
+
+const PRIORITY_LABELS = ['none', 'low', 'medium', 'high', 'urgent'];
+
 export default function PriorityFilter() {
+    const handlePriorityClick = (priorityLevel: number) => {
+        console.log(`Filtered by priority: ${PRIORITY_LABELS[priorityLevel]}`);
+        console.info('TODO: Add filter logic \n\n File: PriorityFilter.tsx');
+    }
+
     return (
-        <div className='priority-filters-spiral'>
-                {StarStyling.map((priority, index) => {
-                    return (
-                        <HugeiconsIcon
-                            key={index}
-                            icon={StarIcon}
-                            size={priority.size}
-                            color={priority.color}
-                            strokeWidth={priority.strokeWidth}
-                            className="star-icon"
-                            style={{
-                                transform: `translate(calc(-50% + ${priority.x}vw), calc(-50% + ${priority.y}vh))`
-                            }}
-                        />
-                    )
-                })}
-            </div>
+        <div className='priority-filter__spiral'>
+            {StarStyling.map((priority, index) => (
+                <button
+                    className="priority-filter__button"
+                    key={index}
+                    onClick={() => handlePriorityClick(index)}
+                    aria-label={`Filter by ${PRIORITY_LABELS[index]} priority`}
+                    style={{
+                        transform: `translate(calc(-50% + ${priority.x}rem), calc(-50% + ${priority.y}rem))`
+                    }}
+                >
+                    <HugeiconsIcon
+                        className='star-icon'
+                        icon={StarIcon}
+                        size={priority.size}
+                        color={priority.color}
+                        strokeWidth={priority.strokeWidth}
+                    />
+                </button>
+            ))}
+        </div>
     )
 }

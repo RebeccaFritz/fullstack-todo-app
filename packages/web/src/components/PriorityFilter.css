@@ -1,16 +1,15 @@
-.priority-filters-spiral {
+.priority-filter__spiral {
     position: relative;
     margin: 5vh 0;
 }
 
-.priority-filters-spiral .star-icon {
+.priority-filter__button {
     position: absolute;
     top: 50%;
     left: 50%;
-    cursor: pointer;
     transition: transform 0.2s ease;
 }
 
-.priority-filters-spiral .star-icon:hover {
+.priority-filter__button .star-icon:hover {
     transform: scale(1.1);
 }
