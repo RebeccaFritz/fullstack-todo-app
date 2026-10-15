@@ -28,4 +28,5 @@ write a new ADR that supersedes the old one and link between them.
 | [ADR-014](./ADR-014-font-size-scale.md) | Font size scale as ratios, rem-based on web | Accepted | 2026-10-04 |
 | [ADR-015](./ADR-015-css-class-naming-convention.md) | BEM naming convention for CSS classes | Accepted | 2026-10-12 |
 | [ADR-016](./ADR-016-css-comment-convention.md) | Use region/endregion comments to organize CSS files | Accepted | 2026-10-12 |
+| [ADR-017](./ADR-017-tag-uniqueness-rule.md) | Duplicate tag rejection | Accepted | 2026-10-15 |
 
