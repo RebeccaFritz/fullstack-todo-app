@@ -78,7 +78,7 @@ export function getTaskStyle(priority: Priority, isDone: boolean): PriorityStyle
 
 // ----- Font Styling -----------------------------------------
 
-export type FontType = 'header' | 'body' | 'small' | 'x-small';
+export type FontType = 'title' | 'header' | 'body' | 'small' | 'x-small';
 
 export interface FontStyle {
   sizeRatio: number,
@@ -86,7 +86,8 @@ export interface FontStyle {
   weights: number[]
 }
 
-const fontFamilies: Record<'header' | 'body', string> = {
+const fontFamilies: Record<'title' | 'header' | 'body', string> = {
+  title: 'Ribeye Marrow',
   header : 'Playfair Display',
   body : 'Schibsted Grotesk'
 }
@@ -95,7 +96,8 @@ const fontFamilies: Record<'header' | 'body', string> = {
  * Styling information for the different font types used in the application
  */
 export const fontStyles: Record<FontType, FontStyle> = {
-  'header': {sizeRatio: 6, family: fontFamilies.header , weights: [700]}, 
+  'title': {sizeRatio: 32/14, family: fontFamilies.title, weights: [400]},
+  'header': {sizeRatio: 24/14, family: fontFamilies.header , weights: [700]}, 
   'body' : {sizeRatio: 1, family: fontFamilies.body, weights: [400, 700]},
   'small' : {sizeRatio: 12/14, family: fontFamilies.body, weights: [400]},
   'x-small' : {sizeRatio: 10/14, family: fontFamilies.body, weights: [400, 700]}

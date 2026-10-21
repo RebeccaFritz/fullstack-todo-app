@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import Task from "./Task";
 import { type Priority } from '@todo-app/shared';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { ArrowUpDownIcon, PlusSignIcon} from '@hugeicons/core-free-icons';
+import { ArrowUpDownIcon, PlusSignIcon, Filter} from '@hugeicons/core-free-icons';
 import "./TaskList.css";
 
 interface Task {
@@ -25,6 +25,11 @@ export default function TaskList() {
     const handleAddTaskClick = () => {
         console.info('TODO: Add add task logic \n\n File: TaskList.tsx');
     }
+
+    const handleFilterTasksClick = () => {
+        console.info('TODO: Add filter logic \n\n File: TaskList.tsx');
+    }
+    console.info('TODO: Create filter tasks icon \n\n File: TaskList.tsx');
 
     const handleSortTasksClick = () => {
         console.info('TODO: Add sort logic \n\n File: TaskList.tsx');
@@ -54,20 +59,29 @@ export default function TaskList() {
         <div className='task-list'>
             <div className='task-list__header'>
                 <div className='task-list__header-content'></div>
-                <button 
-                    className='task-list__header-button' 
-                    onClick={() => handleAddTaskClick()}
-                    aria-label='add task'
-                >
-                    <HugeiconsIcon icon={PlusSignIcon} size={35} strokeWidth={1.5}/>
-                </button>
-                <button 
-                    className='task-list__header-button' 
-                    onClick={() => handleSortTasksClick()}
-                    aria-label='sort tasks'
-                >
-                    <HugeiconsIcon icon={ArrowUpDownIcon} size={35} strokeWidth={1.5}/>
-                </button>
+                <div className='task-list__header-buttons'>
+                    <button 
+                        className='task-list__header-buttons--button' 
+                        onClick={() => handleAddTaskClick()}
+                        aria-label='add task'
+                    >
+                        <HugeiconsIcon icon={PlusSignIcon} size={35} strokeWidth={1.5}/>
+                    </button>
+                    <button 
+                        className='task-list__header-buttons--button' 
+                        onClick={() => handleFilterTasksClick()}
+                        aria-label='filter tasks'
+                    >
+                        <HugeiconsIcon icon={Filter} size={35} strokeWidth={1.5}/>
+                    </button>
+                    <button 
+                        className='task-list__header-buttons--button' 
+                        onClick={() => handleSortTasksClick()}
+                        aria-label='sort tasks'
+                    >
+                        <HugeiconsIcon icon={ArrowUpDownIcon} size={35} strokeWidth={1.5}/>
+                    </button>
+                </div>
             </div>
             <div className='task-list__main-scroller'>
                 <div className='task-list__main-content'>

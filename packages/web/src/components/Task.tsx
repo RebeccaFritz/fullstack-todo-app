@@ -10,7 +10,7 @@ interface TaskProps { // TO DO: This will be the same as the TaskProps interface
     title: string;
     description: string | null;
     priority: Priority;
-    is_done: boolean;     /* TO DO: I would like to change `is_done: boolean` to `status: string` since there are three states ("to do", "doing", "done"). This will require updating the database schema */
+    is_done: boolean;  
     // created_at: string;
     due_date: string | null;
     // repeat_rule: string | null;

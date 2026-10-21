@@ -20,6 +20,7 @@ function getFontSize(size: FontType) {
 }
 
 function setFontSize() {
+    root.style.setProperty('--title-font', getFontSize('title'));
     root.style.setProperty('--header-font', getFontSize('header'));
     root.style.setProperty('--body-font', getFontSize('body'));
     root.style.setProperty('--small-font', getFontSize('small'));

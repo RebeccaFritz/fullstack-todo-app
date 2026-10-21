@@ -1,23 +1,50 @@
 .task-list {
+    /* #region dimensions, margins, etc. */
+    --taskListHeight: 37.563rem;
+    --taskListWidth: 69.563rem;
+    --taskWidth: 17.5rem;
+    --taskListHeaderHeight: 4.5rem;
+    --taskListMarginRight: 12.5rem;
+    --taskListMarginTop: calc((var(--rootHeight) - var(--headerHeight) - var(--taskListHeight)) / 2);
+    /* #endregion */
+
+    /* #region column gap and scroller margin calculations */
+    --taskListColumnGapMultiplier: 1.5;
+    --taskListScrollerMarginLeftDivisor: calc(2 + 3 * var(--taskListColumnGapMultiplier));
+    --taskListScrollerMarginLeft: calc((var(--taskListWidth) - var(--taskWidth) * 3) / var(--taskListScrollerMarginLeftDivisor));
+    --taskListColumnGap: calc(var(--taskListScrollerMarginLeft) * var(--taskListColumnGapMultiplier));
+    /* #endregion */
+
     display: flex;
     flex-direction: column;
-    margin: 3.5rem 4rem;
-    height: calc(100% - 7rem);
+    margin: var(--taskListMarginTop) var(--taskListMarginRight);
+    height: var(--taskListHeight);
+    width: var(--taskListWidth);
     border-radius: 1.5625rem;
-    border: 0.0625rem solid var(--surface-header);
+    border: var(--border-weight-primary) solid var(--surface-header);
     overflow: hidden;
 }
 
 .task-list__header {
-    display: flex;
-    height: 3rem;
-    padding: 0.5rem 1.5rem;
-    border-bottom: 0.0625rem solid var(--surface-header);
+    display: grid;
+    grid-template-columns: auto min-content;
+    grid-template-areas: 'header-content header-buttons';
+    height: var(--taskListHeaderHeight);
+    border-bottom: var(--border-weight-secondary) solid var(--surface-header);
 }
 
 .task-list__main-scroller {
+    /* #region dimensions */
+    --taskListScrollerMarginTop: calc((var(--taskListHeight) - var(--taskListHeaderHeight) - 30.813rem) / 2);
+    /* #endregion */
+
     overflow-y: auto;
-    margin: 0.5rem;
+    margin:
+        var(--taskListScrollerMarginTop) 
+        calc(var(--taskListScrollerMarginLeft) - 0.5rem)
+        var(--taskListScrollerMarginTop)
+        var(--taskListScrollerMarginLeft);
+
     /* #region scrollbar styling for Firefox (::-webkit-scrollbar is not supported) */
     scrollbar-color: var(--surface-header) var(--background);
     scrollbar-width: thin;
@@ -26,42 +53,51 @@
     /* #endregion */
 }
 
+
 /* #region Scrollbar styling for Chrome, Edge, Safari using ::-webkit-scrollbar */
-.task-list__scroller::-webkit-scrollbar {
-    width: 0.5px;
-    height: 0.5px;
+.task-list__main-scroller::-webkit-scrollbar {
+    width: 0.5rem;
+    height: 0.5rem;
 }
 
-.task-list__scroller::-webkit-scrollbar-track {
+.task-list__main-scroller::-webkit-scrollbar-track {
     background: var(--background);
 }
 
-.task-list__scroller::-webkit-scrollbar-thumb {
+.task-list__main-scroller::-webkit-scrollbar-thumb {
     background-color: var(--surface-header);
-    border-radius: 62.5px;
+    border-radius: 62.438rem;
 }
 /* #endregion */
 
 .task-list__main-content {
     column-count: 3;
-    column-gap: 1rem;
+    column-gap: var(--taskListColumnGap); 
 }
 
 .task-list__header-content {
-    flex: 4;
+    grid-area: header-content;
 }
 
-.task-list__header-button {
+.task-list__header-buttons {
+    grid-area: header-buttons;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0rem 0.156rem;
+    border-left: var(--border-weight-secondary) solid var(--surface-header);
+}
+
+.task-list__header-buttons--button {
     background-color: var(--background);
     color: var(--surface-header);
     padding: 0.3rem;
     height: calc(35px + 0.6rem); 
-    margin: 0rem 0.25rem;
+    margin: 0rem 0.469rem;
 }
 
-.task-list__header-button:hover {
+.task-list__header-buttons--button:hover {
     background-color: var(--surface-header);
     color: var(--text-on-header);
-    height: calc(35px + 0.6rem);
     border-radius: 1rem;
 }
