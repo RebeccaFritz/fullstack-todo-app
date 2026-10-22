@@ -12,6 +12,12 @@ export const colors = {
   // Neutral text/UI
   textPrimary: '#1D1B20',
   textSecondary: '#49454F',
+
+  // Accent colors
+  accentPrimary: '#5BBE00', // Bright green — used for buttons, icons, and other interactive elements
+  accentPrimaryDim: '#5BBE0059', // Dimmed version of accentPrimary (35% opacity)   
+  accentSecondary: '#25301C', // Dark green — used for text/icons on accentPrimary buttons
+  accentTertiary: '#384731', // Mid green — used as an additional color secondary buttons, icons, and other interactive elements
 } as const;
 
 export type Priority = 'urgent' | 'high' | 'medium' | 'low' | 'none';

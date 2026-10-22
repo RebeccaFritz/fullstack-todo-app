@@ -8,6 +8,10 @@ function setColors() {
     root.style.setProperty('--text-on-header', colors.textOnHeader);
     root.style.setProperty('--text-primary', colors.textPrimary);
     root.style.setProperty('--text-secondary', colors.textSecondary);
+    root.style.setProperty('--accent-primary', colors.accentPrimary);
+    root.style.setProperty('--accent-primary-dim', colors.accentPrimaryDim);
+    root.style.setProperty('--accent-secondary', colors.accentSecondary);  
+    root.style.setProperty('--accent-tertiary', colors.accentTertiary);
 }
 
 /* 

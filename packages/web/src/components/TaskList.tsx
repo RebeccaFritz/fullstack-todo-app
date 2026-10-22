@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import Task from "./Task";
-import { type Priority } from '@todo-app/shared';
+import { type Priority, colors } from '@todo-app/shared';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { ArrowUpDownIcon, PlusSignIcon, Filter} from '@hugeicons/core-free-icons';
+import { ArrowUpDownIcon, PlusSignIcon} from '@hugeicons/core-free-icons';
+import Filter from '../icons/FilterIcon';
 import "./TaskList.css";
 
 interface Task {
@@ -72,7 +73,7 @@ export default function TaskList() {
                         onClick={() => handleFilterTasksClick()}
                         aria-label='filter tasks'
                     >
-                        <HugeiconsIcon icon={Filter} size={35} strokeWidth={1.5}/>
+                        <Filter size={35} primaryColor="currentColor" secondaryColor={colors.accentTertiary}/>
                     </button>
                     <button 
                         className='task-list__header-buttons--button' 

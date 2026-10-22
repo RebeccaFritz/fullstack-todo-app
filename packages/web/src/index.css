@@ -6,6 +6,10 @@
   --text-on-header: white;
   --text-primary: white;
   --text-secondary: white;
+  --accent-primary: white;
+  --accent-primary-dim: white;
+  --accent-secondary: white;
+  --accent-tertiary: white;
 
   /* #endregion */
 
