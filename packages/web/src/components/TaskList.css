@@ -1,23 +1,22 @@
 .task-list {
     /* #region dimensions, margins, etc. */
-    --taskListHeight: 37.563rem;
-    --taskListWidth: 69.563rem;
-    --taskWidth: 17.5rem;
-    --taskListHeaderHeight: 4.5rem;
-    --taskListMarginRight: 12.5rem;
-    --taskListMarginTop: calc((var(--rootHeight) - var(--headerHeight) - var(--taskListHeight)) / 2);
+    --taskListHeight: min(37.563rem, calc(37.563rem * var(--heightMultiplier))); 
+    --taskListWidth: min(69.563rem, calc(69.563rem * var(--widthMultiplier))); 
+    --taskWidth: min(17.5rem, calc(17.5rem * var(--widthMultiplier)));
+    --taskListMarginRight: min(12.5rem, calc(12.5rem * var(--widthMultiplier)));
+    --taskListMainContentHeight: min(30.813rem, calc(30.813rem * var(--heightMultiplier)));
     /* #endregion */
 
     /* #region column gap and scroller margin calculations */
     --taskListColumnGapMultiplier: 1.5;
     --taskListScrollerMarginLeftDivisor: calc(2 + 3 * var(--taskListColumnGapMultiplier));
     --taskListScrollerMarginLeft: calc((var(--taskListWidth) - var(--taskWidth) * 3) / var(--taskListScrollerMarginLeftDivisor));
+    --taskListScrollerMarginTop: calc((var(--taskListHeight) - min(4.5rem, calc(4.5rem * var(--heightMultiplier))) - var(--taskListMainContentHeight)) / 2);
     --taskListColumnGap: calc(var(--taskListScrollerMarginLeft) * var(--taskListColumnGapMultiplier));
     /* #endregion */
 
     display: flex;
     flex-direction: column;
-    margin: var(--taskListMarginTop) var(--taskListMarginRight);
     height: var(--taskListHeight);
     width: var(--taskListWidth);
     border-radius: 1.5625rem;
@@ -29,15 +28,10 @@
     display: grid;
     grid-template-columns: auto min-content;
     grid-template-areas: 'header-content header-buttons';
-    height: var(--taskListHeaderHeight);
     border-bottom: var(--border-weight-secondary) solid var(--surface-header);
 }
 
 .task-list__main-scroller {
-    /* #region dimensions */
-    --taskListScrollerMarginTop: calc((var(--taskListHeight) - var(--taskListHeaderHeight) - 30.813rem) / 2);
-    /* #endregion */
-
     overflow-y: auto;
     margin:
         var(--taskListScrollerMarginTop) 
@@ -84,15 +78,15 @@
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    padding: 0rem 0.156rem;
+    padding: 0.875rem 0.156rem;
     border-left: var(--border-weight-secondary) solid var(--surface-header);
 }
 
 .task-list__header-buttons--button {
+    --taskListHeaderButtonIconSize: 2rem;
     background-color: var(--accent-primary);
     color: var(--accent-secondary);
     padding: 0.3rem;
-    height: calc(35px + 0.6rem); 
     margin: 0rem 0.469rem;
     border-radius: 1rem;
 }

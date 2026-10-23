@@ -8,19 +8,23 @@
 }
 
 .grid {
-    --rootHeight: 50rem;
     --headerHeight: 4.875rem;
-    --mainHeight: 45.125rem;
+    /* --headerHeight: 11.485vh; */ /* fixed height for header */
+    flex: 1;
     display: grid;
     grid-template-columns: auto;
-    grid-template-rows: auto;
+    grid-template-rows: var(--headerHeight) auto;
     grid-template-areas:
         'header'
         'main';
+    box-sizing: border-box;
 }
 
 .main {
     grid-area: main;
     background-color: var(--background);
-    height: var(--mainHeight);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
 }

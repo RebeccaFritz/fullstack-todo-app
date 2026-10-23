@@ -1,5 +1,5 @@
 interface FilterIconProps extends React.SVGProps<SVGSVGElement> {
-    size?: number; 
+    size?: React.CSSProperties["width"];
     primaryColor: string;
     secondaryColor: string;
 }

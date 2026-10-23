@@ -1,4 +1,7 @@
 :root {
+  --heightMultiplier: calc(100vh / 50rem); /* 50rem is the height of the design */
+  --widthMultiplier: calc(100vw / 90rem); /* 90rem is the width of the design */
+
   /* #region Color Variables */
 
   --background: white;
@@ -39,8 +42,8 @@
 }
 
 #root {
-  max-width: 100%;
-  margin: 0 auto;
+  --rootHeight: 100%;
+  width: 100%;
   min-height: 100svh;
   display: flex;
   flex-direction: column;

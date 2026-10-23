@@ -23,6 +23,8 @@ export default function TaskList() {
     const [status, setStatus] = useState<FetchStatus>('loading');
     const [tasks, setTasks] = useState<Task[]>([]);
 
+    console.info('TODO: Fix the border radius styling (breaks with zoom) \n\n File: TaskList.tsx');
+
     const handleAddTaskClick = () => {
         console.info('TODO: Add add task logic \n\n File: TaskList.tsx');
     }
@@ -30,7 +32,6 @@ export default function TaskList() {
     const handleFilterTasksClick = () => {
         console.info('TODO: Add filter logic \n\n File: TaskList.tsx');
     }
-    console.info('TODO: Create filter tasks icon \n\n File: TaskList.tsx');
 
     const handleSortTasksClick = () => {
         console.info('TODO: Add sort logic \n\n File: TaskList.tsx');
@@ -66,21 +67,21 @@ export default function TaskList() {
                         onClick={() => handleAddTaskClick()}
                         aria-label='add task'
                     >
-                        <HugeiconsIcon icon={PlusSignIcon} size={35} strokeWidth={1.5}/>
+                        <HugeiconsIcon icon={PlusSignIcon} size="var(--taskListHeaderButtonIconSize)" strokeWidth={1.5}/>
                     </button>
                     <button 
                         className='task-list__header-buttons--button' 
                         onClick={() => handleFilterTasksClick()}
                         aria-label='filter tasks'
                     >
-                        <Filter size={35} primaryColor="currentColor" secondaryColor={colors.accentTertiary}/>
+                        <Filter primaryColor="currentColor" size="var(--taskListHeaderButtonIconSize)" secondaryColor={colors.accentTertiary}/>
                     </button>
                     <button 
                         className='task-list__header-buttons--button' 
                         onClick={() => handleSortTasksClick()}
                         aria-label='sort tasks'
                     >
-                        <HugeiconsIcon icon={ArrowUpDownIcon} size={35} strokeWidth={1.5}/>
+                        <HugeiconsIcon icon={ArrowUpDownIcon} size="var(--taskListHeaderButtonIconSize)" strokeWidth={1.5}/>
                     </button>
                 </div>
             </div>
