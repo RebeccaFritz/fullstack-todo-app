@@ -1,6 +1,17 @@
 :root {
-  --heightMultiplier: calc(100vh / 50rem); /* 50rem is the height of the design */
-  --widthMultiplier: calc(100vw / 90rem); /* 90rem is the width of the design */
+  /* #region Base dimensions */
+  /* These are the base dimensions from the design mockup */
+  --base--width: 90rem; /* 1440px */
+  --base--height: 56.25rem; /* 900px */
+  --base--taskListHeight: 42.258rem;
+  --base--taskListWidth: 65.902rem;
+  --base--taskListMarginRight: 11.842rem;
+  --base--taskWidth: 17.5rem;
+
+  /* the multipliers are used to scale the design to the viewport size*/
+  --heightMultiplier: calc(100vh / var(--base--height)); 
+  --widthMultiplier: calc(100vw / var(--base--width)); 
+  /* #endregion */
 
   /* #region Color Variables */
 

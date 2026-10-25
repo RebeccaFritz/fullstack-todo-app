@@ -1,17 +1,32 @@
 .task-list {
     /* #region dimensions, margins, etc. */
-    --taskListHeight: min(37.563rem, calc(37.563rem * var(--heightMultiplier))); 
-    --taskListWidth: min(69.563rem, calc(69.563rem * var(--widthMultiplier))); 
-    --taskWidth: min(17.5rem, calc(17.5rem * var(--widthMultiplier)));
-    --taskListMarginRight: min(12.5rem, calc(12.5rem * var(--widthMultiplier)));
-    --taskListMainContentHeight: min(30.813rem, calc(30.813rem * var(--heightMultiplier)));
+    --taskListHeight: 
+        min(
+            var(--base--taskListHeight), 
+            calc(var(--base--taskListHeight) * var(--heightMultiplier))
+            ); 
+    --taskListWidth: 
+        min(
+            var(--base--taskListWidth), 
+            calc(var(--base--taskListWidth) * var(--widthMultiplier))
+            ); 
+    --taskWidth: 
+        min(
+            var(--base--taskWidth), 
+            calc(var(--base--taskWidth) * var(--widthMultiplier))
+            );
+    --taskListMarginRight: 
+        min(
+            var(--base--taskListMarginRight), 
+            calc(var(--base--taskListMarginRight) * var(--widthMultiplier))
+            );
     /* #endregion */
 
     /* #region column gap and scroller margin calculations */
-    --taskListColumnGapMultiplier: 1.5;
+    --taskListColumnGapMultiplier: 1;
     --taskListScrollerMarginLeftDivisor: calc(2 + 3 * var(--taskListColumnGapMultiplier));
     --taskListScrollerMarginLeft: calc((var(--taskListWidth) - var(--taskWidth) * 3) / var(--taskListScrollerMarginLeftDivisor));
-    --taskListScrollerMarginTop: calc((var(--taskListHeight) - min(4.5rem, calc(4.5rem * var(--heightMultiplier))) - var(--taskListMainContentHeight)) / 2);
+    --taskListScrollerMarginTop: calc((var(--taskListHeight) * 0.18 - min(4.5rem, calc(4.5rem * var(--heightMultiplier)))) / 2);
     --taskListColumnGap: calc(var(--taskListScrollerMarginLeft) * var(--taskListColumnGapMultiplier));
     /* #endregion */
 
@@ -35,9 +50,10 @@
     overflow-y: auto;
     margin:
         var(--taskListScrollerMarginTop) 
-        calc(var(--taskListScrollerMarginLeft) - 0.5rem)
+        0
         var(--taskListScrollerMarginTop)
         var(--taskListScrollerMarginLeft);
+    padding-right: var(--taskListScrollerMarginLeft);
 
     /* #region scrollbar styling for Firefox (::-webkit-scrollbar is not supported) */
     scrollbar-color: var(--surface-header) var(--background);
@@ -78,15 +94,22 @@
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    padding: 0.875rem 0.156rem;
+    padding: 0.5rem 0.156rem;
     border-left: var(--border-weight-secondary) solid var(--surface-header);
 }
 
 .task-list__header-buttons--button {
     --taskListHeaderButtonIconSize: 2rem;
+    --taskListHeaderButtonPadding: 0.3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background-color: var(--accent-primary);
     color: var(--accent-secondary);
-    padding: 0.3rem;
+    box-sizing: border-box;
+    width: calc(var(--taskListHeaderButtonIconSize) + var(--taskListHeaderButtonPadding) * 2);
+    height: calc(var(--taskListHeaderButtonIconSize) + var(--taskListHeaderButtonPadding) * 2);
+    padding: var(--taskListHeaderButtonPadding);
     margin: 0rem 0.469rem;
     border-radius: 1rem;
 }

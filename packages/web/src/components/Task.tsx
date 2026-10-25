@@ -20,8 +20,10 @@ const Task: React.FC<TaskProps> = (props) => {
     const priorityStyle = getTaskStyle(props.priority, props.is_done);
     let mainClass = props.is_done ? "task__main strike" : "task__main";
 
+    console.warn('BUG: If the user zooms in, the text overflows onto the button \n\n File: Task.tsx | Date: 10/24/2026');
+
     const handleTaskClick = () => {
-        console.info('TODO: Add onClick logic \n\n File: Task.tsx');
+        console.warn('TODO: Add onClick logic \n\n File: Task.tsx');
     }
 
     return (
@@ -49,9 +51,15 @@ const Task: React.FC<TaskProps> = (props) => {
                 <Description 
                     description={props.description}
                 />
-            </div>
-            <div className="x-small-font" style={{color: priorityStyle.text}}>
-                {formatDate(props.due_date)}
+                <div 
+                    className="
+                        x-small-font 
+                        bold
+                        task__main__due-date" 
+                    style={{color: priorityStyle.text}}
+                >
+                    {formatDate(props.due_date)}
+                </div>
             </div>
         </div>
     )
@@ -63,15 +71,15 @@ interface StatusIconProps {
 
 function StatusIcon({ status }: StatusIconProps) {
     if (status) {
-        return <RadioButtonFilled className="task__button-icon"/>
+        return <RadioButtonFilled className="task__button-icon" size="var(--taskButtonIconSize)"/>
     } 
-    return <HugeiconsIcon icon={Progress01Icon} size={24} strokeWidth={1.5} className="task__button-icon"/>
+    return <HugeiconsIcon icon={Progress01Icon} size="var(--taskButtonIconSize)" strokeWidth={1.5} className="task__button-icon"/>
 }
 
 function Description({ description }: { description: string | null }) {
     if (description !== null) {
         return (
-            <div className="body-font">
+            <div className="small-font task__main__description">
                 {description}
             </div>
         )
