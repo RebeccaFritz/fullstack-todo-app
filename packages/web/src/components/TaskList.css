@@ -37,6 +37,8 @@
     border-radius: 1.5625rem;
     border: var(--border-weight-primary) solid var(--surface-header);
     overflow: hidden;
+    z-index: 1;
+    background-color: var(--background);
 }
 
 .task-list__header {

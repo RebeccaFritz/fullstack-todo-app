@@ -1,5 +1,5 @@
 interface StarIconFilledProps extends React.SVGProps<SVGSVGElement> {
-    size?: number; 
+    size?: number | string; 
     color: string;
 }
 

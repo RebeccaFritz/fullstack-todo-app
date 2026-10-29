@@ -1,5 +1,5 @@
 import React from "react";
-import { type Priority, getPriorityStyle, getTaskStyle} from '@todo-app/shared';
+import { type Priority, getPriorityStyle} from '@todo-app/shared';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Progress01Icon } from '@hugeicons/core-free-icons'; // `Progress04Icon` will be used for the "doing" state once the three state system is implemented
 import RadioButtonFilled from '../icons/RadioButtonFilled'
@@ -17,7 +17,7 @@ interface TaskProps { // TO DO: This will be the same as the TaskProps interface
 }
 
 const Task: React.FC<TaskProps> = (props) => {
-    const priorityStyle = getTaskStyle(props.priority, props.is_done);
+    const priorityStyle = getPriorityStyle(props.priority, props.is_done);
     let mainClass = props.is_done ? "task__main strike" : "task__main";
 
     console.warn('BUG: If the user zooms in, the text overflows onto the button \n\n File: Task.tsx | Date: 10/24/2026');

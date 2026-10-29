@@ -7,6 +7,11 @@
   --base--taskListWidth: 65.902rem;
   --base--taskListMarginRight: 11.842rem;
   --base--taskWidth: 17.5rem;
+  --base--urgentStarSize: 5.625rem; /* 90px */
+  --base--highStarSize: 4.688rem; /* 75px */
+  --base--mediumStarSize: 3.75rem; /* 60px */
+  --base--lowStarSize: 2.813rem; /* 45px */
+  --base--noneStarSize: 1.875rem; /* 30px */
 
   /* the multipliers are used to scale the design to the viewport size*/
   --heightMultiplier: calc(100vh / var(--base--height)); 

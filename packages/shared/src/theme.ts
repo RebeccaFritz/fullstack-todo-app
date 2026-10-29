@@ -15,7 +15,7 @@ export const colors = {
 
   // Accent colors
   accentPrimary: '#5BBE00', // Bright green — used for buttons, icons, and other interactive elements
-  accentPrimaryDim: '#5BBE0059', // Dimmed version of accentPrimary (35% opacity)   
+  accentPrimaryOpacity35: '#5BBE0059', // Dimmed version of accentPrimary (35% opacity)   
   accentSecondary: '#25301C', // Dark green — used for text/icons on accentPrimary buttons
   accentTertiary: '#384731', // Mid green — used as an additional color secondary buttons, icons, and other interactive elements
 } as const;
@@ -23,18 +23,24 @@ export const colors = {
 export type Priority = 'urgent' | 'high' | 'medium' | 'low' | 'none';
 
 interface PriorityStyle {
-  banner: string;
-  background: string;
+  color: string;
+  colorOpacity35: string; // The background color set to 35% opacity
   text: string;
 }
 
 export const priorityColors: Record<Priority, PriorityStyle> = {
-  urgent: { banner: '#FF2D55', background: '#FF2D55', text: '#20060b' },
-  high:   { banner: '#FF7A00', background: '#FF7A00', text: '#401f00' },
-  medium: { banner: '#FFD23F', background: '#FFD23F', text: '#401f00' },
-  low:    { banner: '#00B8D9', background: '#00B8D9', text: '#002e37' },
-  none:   { banner: '#9B8CFF', background: '#9B8CFF', text: '#272340' },
+  urgent: { color: '#FF2D55', colorOpacity35: '#FF2D5559', text: '#20060b' },
+  high:   { color: '#FF7A00', colorOpacity35: '#FF7A0059', text: '#401f00' },
+  medium: { color: '#FFD23F', colorOpacity35: '#FFD23F59', text: '#401f00' },
+  low:    { color: '#00B8D9', colorOpacity35: '#00B8D959', text: '#002e37' },
+  none:   { color: '#9B8CFF', colorOpacity35: '#9B8CFF59', text: '#272340' },
 };
+
+interface TaskStyle {
+  banner: string;
+  background: string;
+  text: string;
+}
 
 // Ordered list for sorting tasks by priority (most urgent first)
 export const priorityOrder: Priority[] = ['urgent', 'high', 'medium', 'low', 'none'];
@@ -43,44 +49,16 @@ export const priorityOrder: Priority[] = ['urgent', 'high', 'medium', 'low', 'no
  * Helper to get the {background, text} pair for a given priority.
  * Falls back to 'none' styling if an unexpected value is passed.
  */
-export function getPriorityStyle(priority: Priority): PriorityStyle {
-  return priorityColors[priority] ?? priorityColors.none;
+export function getPriorityStyle(priority: Priority, isDone: boolean): TaskStyle {
+  let styling = priorityColors[priority] ?? priorityColors['none'];
+  return {
+    banner: styling.color,
+    background: isDone ? styling.colorOpacity35 : styling.color,
+    text: styling.text
+  }
 }
 
 export const doneTextDecoration = 'line-through';
-
-function hexToRgb(hex: string): { r: number; g: number; b: number } {
-  const clean = hex.replace('#', '');
-  return {
-    r: parseInt(clean.substring(0, 2), 16),
-    g: parseInt(clean.substring(2, 4), 16),
-    b: parseInt(clean.substring(4, 6), 16),
-  };
-}
-
-/**
- * Done-state styling. Fades the task's own priority color down (35% opacity
- * over the background) rather than switching to one flat neutral — so a
- * finished task still hints at what it used to be, just quieter.
- */
-export function getDoneStyle(priority: Priority): PriorityStyle {
-  const { background, text } = getPriorityStyle(priority);
-  const { r, g, b } = hexToRgb(background);
-  return {
-    banner: background,
-    background: `rgba(${r}, ${g}, ${b}, 0.35)`,
-    text
-  };
-}
-
-/**
- * Returns the pill style for a task, accounting for done state.
- * Pass isDone=true to get the dimmed/struck-through version of the
- * task's own priority color instead of the full-strength one.
- */
-export function getTaskStyle(priority: Priority, isDone: boolean): PriorityStyle {
-  return isDone ? getDoneStyle(priority) : getPriorityStyle(priority);
-}
 
 // ----- Font Styling -----------------------------------------
 

@@ -5,11 +5,11 @@ import StarIcon from '@hugeicons/core-free-icons/StarIcon';
 import "./PriorityFilter.css";
 
 const StarStyling = [
-    { size: 35, color: priorityColors.none.background, strokeWidth: 2.2, x: 0.16, y: 0},      // none
-    { size: 45, color: priorityColors.low.background, strokeWidth: 1.9, x: 2.2, y: 7.5 },       // low
-    { size: 60, color: priorityColors.medium.background, strokeWidth: 1.5, x: -3.24, y: 2 },    // medium
-    { size: 75, color: priorityColors.high.background, strokeWidth: 1.5, x: -2.4, y: 6.625 },      // high
-    { size: 85, color: priorityColors.urgent.background, strokeWidth: 1.2, x: 3.6, y: 2.75 },     // urgent
+    { size: 35, color: priorityColors.none.color, strokeWidth: 2.2, x: 0.16, y: 0},      // none
+    { size: 45, color: priorityColors.low.color, strokeWidth: 1.9, x: 2.2, y: 7.5 },       // low
+    { size: 60, color: priorityColors.medium.color, strokeWidth: 1.5, x: -3.24, y: 2 },    // medium
+    { size: 75, color: priorityColors.high.color, strokeWidth: 1.5, x: -2.4, y: 6.625 },      // high
+    { size: 85, color: priorityColors.urgent.color, strokeWidth: 1.2, x: 3.6, y: 2.75 },     // urgent
 ];
 
 

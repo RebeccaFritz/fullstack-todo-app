@@ -1,5 +1,6 @@
 import "./App.css";
 import TaskList from "./components/TaskList";
+import BackgroundStars from "./components/BackgroundStars";
 
 export default function App() {
     return (
@@ -8,6 +9,7 @@ export default function App() {
                 <h1 className="title-font header__title">Ad Astra Per Aspera</h1>
             </div> 
             <div className="main">
+                <BackgroundStars />
                 <TaskList />
             </div>
         </div>
