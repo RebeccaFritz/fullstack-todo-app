@@ -83,11 +83,51 @@ curl -X POST http://localhost:0000/tasks \
   -d '{"title": "Buy milk", "priority": "high"}'
 ```
 
+Response (`201 Created`):
+
+```json
+{
+  "id": 1,
+  "title": "Buy milk",
+  "description": null,
+  "priority": "high",
+  "is_done": false,
+  "created_at": "2027-01-02T10:15:00.000Z",
+  "due_date": null,
+  "repeat_rule": null,
+  "completion_target": 1,
+  "completion_count": 0
+}
+```
+
+If `title` is missing or blank, the API returns `400 Bad Request` with `{ "error": "title is missing or blank" }`.
+
 The new task will appear in the web app after a refresh.
 
 #### Getting a task id
 
 When running certain API commands, you will need the task id. You can get this by running `curl http://localhost:0000/tasks` to list all the tasks, finding the task you need, and identifying its "id" field.
+
+Response (`200 OK`):
+
+```json
+[
+  {
+    "id": 1,
+    "title": "Buy milk",
+    "description": null,
+    "priority": "high",
+    "is_done": false,
+    "created_at": "2027-01-02T10:15:00.000Z",
+    "due_date": null,
+    "repeat_rule": null,
+    "completion_target": 1,
+    "completion_count": 0
+  }
+]
+```
+
+The list is empty (`[]`) when there are no tasks.
 
 #### Mark a task as "Done"
 
@@ -98,6 +138,25 @@ curl -X PATCH http://localhost:0000/tasks/task-id \
   -H "Content-Type: application/json" \
   -d '{"is_done": true}'
 ```
+
+Response (`200 OK`):
+
+```json
+{
+  "id": 1,
+  "title": "Buy milk",
+  "description": null,
+  "priority": "high",
+  "is_done": true,
+  "created_at": "2027-01-02T10:15:00.000Z",
+  "due_date": null,
+  "repeat_rule": null,
+  "completion_target": 1,
+  "completion_count": 0
+}
+```
+
+The PATCH body may contain any task column to update. It returns `400 Bad Request` with `{ "error": "request body cannot be empty" }` for an empty body or `{ "error": "id must be a valid number" }` for a non-numeric id, and `404 Not Found` with `{ "error": "no task with that id exists" }` when no row matches.
 
 #### Delete a task
 
